@@ -1,0 +1,1601 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="AstraScout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>AstraScout · Мои соревнования</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;background:#e9e5e7;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus,#7a2e4b);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Панель прототипа ---------- */
+.proto{position:relative;z-index:100;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 20px;background:#1f1b1d;color:#f2eef0;font-size:13px}
+.proto b{font-size:14px}
+.proto .grp{display:flex;align-items:center;gap:6px}
+.proto .grp>span{color:#a89ea3}
+.seg{display:inline-flex;border:1px solid #3d3639;border-radius:9px;padding:2px;gap:2px}
+.seg button{border:0;background:none;padding:5px 10px;border-radius:7px;min-height:30px}
+.seg button[aria-pressed=true]{background:#f5c2d4;color:#1f1b1d;font-weight:600}
+.proto select{background:#2a2427;border:1px solid #3d3639;border-radius:8px;padding:5px 8px;min-height:32px}
+.ptoggle{display:none;margin-left:auto;background:none;border:1px solid #3d3639;border-radius:8px;padding:5px 10px;min-height:32px}
+@media(max-width:860px){.proto{padding:8px 12px}.proto .grp{display:none}.proto.open .grp{display:flex}.ptoggle{display:block}.proto .devgrp{display:none!important}}
+
+/* ---------- Устройство ---------- */
+.device{margin:0 auto;max-width:1440px;position:relative}
+.statusbar,.homebar{display:none}
+.device.phone{width:414px;height:868px;margin:28px auto 60px;border-radius:60px;border:12px solid #151214;overflow:hidden;transform:translateZ(0);box-shadow:0 30px 80px #0003;display:flex;flex-direction:column}
+.device.phone .statusbar{display:flex;flex:none;height:54px;align-items:center;justify-content:space-between;padding:6px 30px 0 40px;font-weight:600;font-size:16px;position:relative}
+.statusbar .island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000}
+.statusbar .ind{display:flex;gap:6px;align-items:center}
+.statusbar .ind i{display:block;background:currentColor;border-radius:2px}
+.device.phone .homebar{display:block;position:absolute;z-index:400;left:50%;bottom:8px;transform:translateX(-50%);width:136px;height:5px;border-radius:3px;pointer-events:none}
+.device.phone .screen{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
+.screen{container-type:inline-size;container-name:app}
+.screen>.app{background:var(--bg);color:var(--ink);min-height:calc(100vh - 52px)}
+.device.phone .screen>.app{min-height:100%}
+.device.phone .drawer,.device.phone .sheetwrap{top:54px}
+
+/* ---------- Токены: пудра ---------- */
+.app{--radius:18px;
+  --bg:#ffffff;--surface:#ffffff;--surface2:#f7f4f5;--ink:#1f1b1d;--muted:#6a6266;--line:#ede7ea;
+  --pink:#f5c2d4;--pink-soft:#fce9f0;--pink-line:#e9a7bf;--plum:#7a2e4b;--on-pink:#1f1b1d;--focus:#7a2e4b;
+  --c1:#f5c2d4;--c1i:#e79ab6;--c2:#fce9f0;--c2i:#f1bfd1;--c3:#f3f1f2;--c3i:#dcd5d8;--c4:#eab3c6;--c4i:#d98aa7;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif}
+.app.dark{
+  --bg:#141113;--surface:#1c181b;--surface2:#252024;--ink:#f7eff3;--muted:#b4a9af;--line:#342c31;
+  --pink:#f5c2d4;--pink-soft:#3b2831;--pink-line:#f5c2d4;--plum:#f5c2d4;--on-pink:#1f1b1d;--focus:#f5c2d4;
+  --c1:#f5c2d4;--c1i:#e79ab6;--c2:#3b2831;--c2i:#5c3c4b;--c3:#2a2427;--c3i:#40373c;--c4:#5a3443;--c4i:#7d4c60}
+
+/* ---------- Каркас ---------- */
+.top{display:flex;align-items:center;gap:20px;padding:14px 28px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--pink);display:grid;place-items:center}
+.logo i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--on-pink)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav button{border:0;background:none;padding:8px 12px;border-radius:10px;color:var(--muted);min-height:38px}
+.nav button[aria-current=page]{color:var(--ink);background:var(--pink-soft);font-weight:600}
+.nav button:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:42px;font-weight:550;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--pink-line)}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:var(--on-pink);font-weight:650}
+.btn.primary:hover{background:var(--pink-line);border-color:var(--pink-line)}
+.btn.ghost{background:none}
+.btn.sm{min-height:36px;padding:5px 13px;font-size:14px}
+.btn.icon{width:40px;padding:0}
+.btn[disabled]{cursor:not-allowed;background:var(--surface2);color:var(--muted);border-color:var(--line)}
+.wrap{padding:26px 28px 60px}
+.m-only{display:none!important}
+
+/* Разделы — сегменты */
+.sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;background:var(--surface2);border-radius:22px;margin-bottom:26px}
+.sections button{border:0;background:none;border-radius:16px;padding:10px 12px;display:flex;gap:12px;align-items:center;text-align:left;min-height:60px;color:var(--ink)}
+.sections button:hover{background:var(--surface)}
+.sections button[aria-current=page]{background:var(--surface);box-shadow:0 1px 3px #1f1b1d14,0 0 0 1px var(--line)}
+.sections b{display:block;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.sections small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.sic{width:38px;height:38px;border-radius:12px;flex:none;background-color:var(--surface);color:var(--line);outline:1px solid var(--line);outline-offset:-1px}
+.sections button[aria-current=page] .sic{background-color:var(--pink);color:var(--pink-line);outline:0}
+.p-hack{background-image:radial-gradient(currentColor 1.4px,transparent 1.9px);background-size:9px 9px}
+.p-case{background-image:repeating-linear-gradient(135deg,currentColor 0 1.5px,transparent 1.5px 8px)}
+.p-olymp{background-image:repeating-radial-gradient(circle at 100% 100%,currentColor 0 1.5px,transparent 1.5px 8px)}
+.p-all{background-image:radial-gradient(circle at 50% 50%,currentColor 0 5px,transparent 5.5px)}
+
+.hello{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:18px}
+.hello h1{margin:0;font-size:34px;line-height:1.1;letter-spacing:-.025em;font-weight:700}
+.hello p{margin:5px 0 0;color:var(--muted);max-width:620px}
+.fresh{font-size:13px;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.fresh button{border:0;background:none;padding:2px 0;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--pink-line);text-underline-offset:3px;min-height:28px}
+
+.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.tile{display:block;text-align:left;width:100%;border:1px solid transparent;background:var(--surface2);border-radius:16px;padding:12px 14px;min-height:78px;color:var(--ink)}
+.tile small{display:block;color:var(--muted);font-size:12.5px}
+.tile b{display:block;font-size:17px;margin-top:2px}
+.tile span{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.tile.hot{background:var(--pink-soft)}
+.tile[aria-pressed=true]{border-color:var(--pink-line);box-shadow:inset 0 0 0 1px var(--pink-line)}
+.tile .mn,.tile .ml{display:none}
+
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:0 0 12px}
+.search{flex:1 1 240px;min-width:0;position:relative}
+.search input{width:100%;min-height:42px;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 16px 8px 40px}
+.search svg{position:absolute;left:13px;top:10px;width:20px;height:20px;color:var(--muted)}
+.fgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fgroup>.lbl{font-size:13px;color:var(--muted)}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;min-height:38px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--pink);color:var(--on-pink);border-color:var(--pink);font-weight:600}
+.team{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px}
+.team button{border:0;background:none;min-width:38px;min-height:36px;border-radius:999px;font-size:14px;font-variant-numeric:tabular-nums}
+.team button[aria-pressed=true]{background:var(--pink);color:var(--on-pink);font-weight:700}
+.sortsel{min-height:40px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px}
+.more{border:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink-line);text-underline-offset:3px;min-height:38px;padding:4px}
+.morebox{display:none;flex-wrap:wrap;gap:10px 20px;padding:0 0 12px}
+.morebox.show{display:flex}
+.active{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:2px 0 16px}
+.active .x{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--pink-line);background:var(--pink-soft);border-radius:999px;padding:4px 6px 4px 12px;min-height:34px;font-size:14px}
+.active .x span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface);font-size:11px}
+.active .clear{border:0;background:none;color:var(--muted);text-decoration:underline;min-height:34px}
+.count{font-size:13px;color:var(--muted);margin-right:4px}
+
+/* Сигналы: текст + форма, цвет только помогает */
+.badges{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:2}
+.bd{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.2;font-weight:600;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.bd.new,.bd.hot{background:var(--pink);border-color:var(--pink);color:var(--on-pink)}
+.bd.warn{border-color:var(--pink-line)}.bd.warn::before{content:"!";font-weight:800}
+.bd.mute{color:var(--muted)}
+.bd.me{border-style:dashed;border-color:var(--muted)}
+
+/* ---------- Карточка ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;background:var(--surface);border-radius:var(--radius);display:flex;flex-direction:column;min-width:0;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
+.card:hover{outline-color:var(--pink-line)}
+.card .open{all:unset;cursor:pointer}
+.card .open::after{content:"";position:absolute;inset:0;z-index:1}
+.card .open:focus-visible::after{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--radius)}
+.fav{position:relative;z-index:2;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:40px;height:40px;display:inline-grid;place-items:center;font-size:17px;flex:none}
+.fav[aria-pressed=true]{background:var(--pink);color:var(--on-pink);border-color:var(--pink)}
+.mark{width:24px;height:24px;flex:none;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:9.5px;background:var(--pink-soft);color:var(--plum);letter-spacing:.02em}
+.mark.none{background:none;color:var(--muted);border:1px dashed var(--muted)}
+.meta{font-size:13px;color:var(--muted)}
+.cover{height:168px;position:relative;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background-color:var(--cv);color:var(--cvi);flex:none}
+.cover.p-hack{background-size:14px 14px}.cover.p-case{background-image:repeating-linear-gradient(135deg,currentColor 0 1px,transparent 1px 13px)}.cover.p-olymp{background-image:repeating-radial-gradient(circle at 100% 100%,currentColor 0 1px,transparent 1px 17px)}
+.cover.nocover{background-color:var(--surface2);color:var(--line)}
+.cover .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cover .row.bottom{align-items:flex-end}
+.pill{background:var(--surface);color:var(--ink);border-radius:12px;padding:7px 12px;font-weight:650;font-size:14px;line-height:1.25}
+.pill small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.pill.hot{background:var(--pink);color:var(--on-pink);box-shadow:0 0 0 1px var(--pink-line)}.pill.hot small{color:var(--on-pink);opacity:.7}
+.pill.closed{background:var(--surface2);color:var(--muted)}
+.kind{font-size:12.5px;font-weight:600;background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px}
+.mono{font-size:54px;font-weight:700;letter-spacing:-.04em;line-height:.78;color:var(--cvi)}
+.nocover .mono{font-size:13px;font-weight:500;letter-spacing:0;line-height:1.2;color:var(--muted)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.org{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-width:0}
+.org .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.title{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:auto 0 0;font-size:14.5px}
+.facts dt{color:var(--muted);font-size:13px;padding-top:1px}
+.facts dd{margin:0;font-weight:600;min-width:0}
+.facts dd.mute{color:var(--muted);font-weight:500}
+.fit{font-weight:700}
+.card.closed .cover{filter:grayscale(1)}
+.m-dl{font-size:14px;font-weight:600}
+.m-dl.hot{background:var(--pink-soft);border-radius:6px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.6}
+.m-dl.closed{color:var(--muted);font-weight:500}
+.m-facts{font-size:13.5px;color:var(--muted)}
+
+/* Состояния */
+.state{border:1px dashed var(--line);border-radius:var(--radius);padding:36px 24px;text-align:center;background:var(--surface)}
+.state h3{margin:0 0 6px;font-size:20px}
+.state p{margin:0 auto 14px;color:var(--muted);max-width:460px}
+.state .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--pink-line);background:var(--pink-soft);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+.skel{background:var(--surface);border-radius:var(--radius);overflow:hidden;height:330px;display:flex;flex-direction:column;gap:12px;outline:1px solid var(--line)}
+.skel i{display:block;border-radius:6px;margin:0 18px;background:linear-gradient(90deg,var(--surface2),var(--pink-soft),var(--surface2));background-size:200% 100%;animation:sh 1.3s infinite linear}
+.skel i:first-child{margin:0;border-radius:0;height:168px!important}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel i{animation:none}}
+.tabbar{display:none}
+
+/* ---------- Страница события ---------- */
+.drawer,.sheetwrap{position:fixed;inset:0;z-index:200;display:none;container-type:inline-size;container-name:app}
+.drawer.show,.sheetwrap.show{display:block}
+.shade{position:absolute;inset:0;background:#1f1b1d80}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--bg);color:var(--ink);overflow-y:auto;overflow-x:hidden}
+.p-head{position:sticky;top:0;background:var(--bg);z-index:3;display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.p-head .back{white-space:nowrap;border:0;background:none;min-height:44px;padding:4px 8px;font-weight:600;display:flex;align-items:center;gap:2px}
+.p-head .sp{flex:1}
+.p-cover{height:120px}
+.p-body{padding:20px 24px 40px}
+.p-kind{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.p-title{margin:8px 0 8px;font-size:30px;line-height:1.1;letter-spacing:-.025em;font-weight:700}
+.p-status{margin:16px 0;padding:14px;border-radius:16px;background:var(--surface2)}
+.p-status.hot{background:var(--pink-soft)}
+.p-status .big{font-size:18px;font-weight:700}
+.p-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.p-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.p-sec{margin-top:24px}
+.p-sec h3{font-size:17px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.p-sec h3 small{font-weight:400;font-size:13px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:minmax(120px,38%) 1fr;margin:0;border-top:1px solid var(--line)}
+.kv dt,.kv dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0;font-size:14.5px}
+.kv dt{color:var(--muted);padding-right:12px}
+.stages{list-style:none;margin:0 0 12px 6px;padding:0;border-left:2px solid var(--line)}
+.stages li{position:relative;padding:0 0 14px 18px}
+.stages li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.stages li.k-reg::before{background:var(--pink);border-color:var(--pink-line)}
+.stages li.k-submit::before{background:var(--ink);border-color:var(--ink);border-radius:2px;transform:rotate(45deg)}
+.stages li.past{color:var(--muted)}
+.stages b{display:block;font-size:15px}
+.stages span{font-size:14px;color:var(--muted)}
+.change{border:1px dashed var(--pink-line);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px;background:var(--surface)}
+.change .h{font-weight:700}
+.change del{color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;min-height:38px;font-size:14px}
+.steps button[aria-pressed=true]{background:var(--pink);color:var(--on-pink);border-color:var(--pink);font-weight:650}
+.steps .alt{border-style:dashed}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--surface2);border-radius:999px;padding:3px 10px;font-size:13.5px}
+.src{list-style:none;margin:0;padding:0}
+.src li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.src li span{color:var(--muted);font-size:13px}
+.link{color:var(--ink);text-decoration-color:var(--pink-line);text-underline-offset:3px}
+.p-cta{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px 26px;display:flex;flex-direction:column;gap:8px}
+.p-cta .btn{width:100%;min-height:50px;font-size:16px}
+.p-cta .line{font-size:13px;color:var(--muted);text-align:center}
+
+/* ---------- Шторка фильтров (телефон) ---------- */
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;display:flex;flex-direction:column}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 6px}
+.sheet header h3{margin:0;font-size:19px}
+.sheet .sc{overflow-y:auto;padding:4px 18px 12px}
+.sheet .blk{padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .blk>p{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.sheet .team{display:flex}.sheet .team button{flex:1}
+.sheet footer{padding:10px 18px 28px;border-top:1px solid var(--line)}
+.sheet footer .btn{width:100%;min-height:50px;font-size:16px}
+
+.toast{position:fixed;z-index:300;left:50%;bottom:96px;transform:translateX(-50%);background:#1f1b1d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:min(92%,520px);display:none}
+.toast.show{display:block}
+dialog.add{border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);padding:22px;width:min(460px,92vw)}
+dialog.add::backdrop{background:#1f1b1d80}
+dialog.add h3{margin:0 0 4px}
+dialog.add input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 14px;margin:12px 0}
+dialog.add .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+
+/* ===================== Экраны второго этапа ===================== */
+.vh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.vh h1{margin:0;font-size:34px;line-height:1.1;letter-spacing:-.025em;font-weight:700}
+.vh p{margin:5px 0 0;color:var(--muted);max-width:640px}
+.vh-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.segm{display:inline-flex;background:var(--surface2);border-radius:999px;padding:3px;gap:2px}
+.segm button{border:0;background:none;border-radius:999px;padding:6px 14px;min-height:34px;font-size:14px;color:var(--muted)}
+.segm button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px #1f1b1d14,0 0 0 1px var(--line)}
+.segm.sm button{padding:4px 11px;min-height:32px;font-size:13.5px}
+
+/* Метки этапов: форма + подпись */
+.mk{display:inline-block;width:10px;height:10px;flex:none;border-radius:50%;background:var(--pink);box-shadow:0 0 0 1.5px var(--pink-line)}
+.mk.k-select{background:var(--surface);box-shadow:0 0 0 1.5px var(--ink)}
+.mk.k-submit{background:var(--ink);box-shadow:none;border-radius:2px;transform:rotate(45deg) scale(.85)}
+.mk.k-final{background:var(--plum);box-shadow:none;border-radius:2px}
+.mk.ghost{background:none;box-shadow:0 0 0 1.5px var(--muted);opacity:.8;background-image:linear-gradient(135deg,transparent 45%,var(--muted) 45% 55%,transparent 55%)}
+
+/* Мои участия */
+.kanban{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:start}
+.kcol{background:var(--surface2);border-radius:18px;padding:10px;min-height:160px}
+.kcol h2{font-size:14px;margin:4px 6px 10px;display:flex;justify-content:space-between;font-weight:650}
+.kcol h2 span{color:var(--muted);font-weight:500}
+.kc-empty{margin:6px;color:var(--muted);font-size:13px}
+.kcard{position:relative;background:var(--surface);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;outline:1px solid var(--line);outline-offset:-1px;margin-bottom:8px}
+.kcard:hover{outline-color:var(--pink-line)}
+.kcard .open{all:unset;cursor:pointer}.kcard .open::after{content:"";position:absolute;inset:0;z-index:1}
+.kcard .open:focus-visible::after{outline:2px solid var(--focus);border-radius:14px}
+.kcard h3{margin:0;font-size:16px;line-height:1.2}
+.kc-top{display:flex;gap:8px;align-items:center}
+.kc-next{font-size:13px;display:flex;align-items:center;gap:7px}
+.kc-note{margin:0;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kc-move{position:relative;z-index:2}
+.kc-move select{width:100%;min-height:34px;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:4px 10px;font-size:13px}
+.avatars{display:flex;align-items:center}
+.avatars span{width:26px;height:26px;border-radius:50%;background:var(--pink-soft);color:var(--plum);display:grid;place-items:center;font-size:10.5px;font-weight:700;margin-right:-6px;box-shadow:0 0 0 2px var(--surface)}
+.avatars em{font-style:normal;font-size:12.5px;color:var(--muted);margin-left:12px}
+
+/* Календарь */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:-8px 0 16px}
+.legend>span{display:inline-flex;align-items:center;gap:7px}
+.calwrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.mhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mhead h2{margin:0;font-size:20px;min-width:150px;text-align:center}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cwd{font-size:12px;color:var(--muted);padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+.cday{min-height:112px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;min-width:0}
+.cday.out{background:var(--surface2)}
+.cday.past .dn{color:var(--muted)}
+.cday .dn{font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;padding:2px 2px 4px}
+.cday.today .dn{color:var(--on-pink)}
+.cday.today .dn::before{content:"";position:absolute}
+.cday.today{background:var(--pink-soft)}
+.cday .dn em{font-style:normal;font-weight:500;font-size:11px;background:var(--pink);border-radius:999px;padding:0 6px;color:var(--on-pink)}
+.ci{display:flex;align-items:center;gap:6px;border:0;background:var(--surface2);border-radius:7px;padding:3px 6px;font-size:12px;text-align:left;min-height:24px;min-width:0;width:100%}
+.ci:hover{background:var(--pink-soft)}
+.ci .ct{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci.ghost{background:none;color:var(--muted);text-decoration:line-through}
+.cday.today .ci{background:var(--surface)}
+.cmore{font-size:11.5px;color:var(--muted);padding-left:4px}
+.agenda h2{font-size:17px;margin:4px 0 12px}
+.agenda ol{list-style:none;margin:0;padding:0}
+.reminder{background:var(--pink-soft);border-radius:14px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.ag-day{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ag-date b{display:block;font-size:22px;line-height:1}
+.ag-date span{display:block;font-size:12px;color:var(--muted)}
+.ag-date em{display:inline-block;margin-top:3px;font-style:normal;font-size:11px;background:var(--pink);color:var(--on-pink);border-radius:999px;padding:0 6px}
+.ag-day ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ag-it{display:flex;gap:10px;align-items:flex-start;border:0;background:none;text-align:left;padding:2px 0;width:100%;min-height:36px}
+.ag-it .mk{margin-top:5px}
+.ag-it b{display:block;font-size:14.5px}
+.ag-it small{display:block;font-size:12.5px;color:var(--muted)}
+
+/* Архив */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.stat{background:var(--surface2);border-radius:18px;padding:16px}
+.stats .stat{border:1px solid transparent;text-align:left;color:var(--ink);cursor:pointer}
+.stats .stat:hover{border-color:var(--pink-line)}
+.stats .stat[aria-pressed=true]{background:var(--pink-soft);border-color:var(--pink-line)}
+.stat b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em}
+.stat span{display:block;font-weight:600;margin-top:6px}
+.stat small{display:block;color:var(--muted);font-size:12.5px}
+.alist{display:flex;flex-direction:column;gap:10px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;padding:16px;border-radius:18px;outline:1px solid var(--line);outline-offset:-1px;background:var(--surface)}
+.ar-top{display:flex;gap:8px;align-items:center}
+.arow h3{margin:6px 0 4px;font-size:18px}
+.ar-res{font-size:14px;font-weight:600}
+.ar-res.r-won span{background:var(--pink);border-radius:50%;padding:0 4px}
+.ar-res.r-failed,.ar-res.r-declined{color:var(--muted);font-weight:500}
+.ar-side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.ar-more{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+.ar-more summary{cursor:pointer;color:var(--muted);min-height:32px;display:flex;align-items:center}
+.ar-more p{margin:6px 0}.ar-more ul{margin:6px 0;padding-left:18px}
+
+/* Переключатели */
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:none;text-align:left;padding:10px 0;min-height:48px;border-bottom:1px solid var(--line)}
+.ar-side .switch{border:0;padding:0;min-height:36px;width:auto;gap:10px;font-size:13.5px}
+.sw-t b{display:block;font-weight:600;font-size:14.5px}.ar-side .sw-t b{font-weight:500;font-size:13.5px}
+.sw-t small{display:block;color:var(--muted);font-size:12.5px}
+.sw-k{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.sw-k::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px #0003;transition:left .15s}
+.switch[aria-checked=true] .sw-k{background:var(--pink-line)}
+.switch[aria-checked=true] .sw-k::after{left:21px}
+@media (prefers-reduced-motion:reduce){.sw-k,.sw-k::after{transition:none}}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* Источники */
+.slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.srow{border-radius:18px;padding:16px;outline:1px solid var(--line);outline-offset:-1px;background:var(--surface);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.srow.bad{background:var(--pink-soft);outline-color:var(--pink-line)}
+.sr-name{display:flex;justify-content:space-between;width:100%;gap:10px}
+.sr-name b{font-size:17px}
+.state-t{font-size:13px;font-weight:650}
+.srow dl{display:grid;grid-template-columns:repeat(3,auto);gap:4px 20px;margin:0}
+.srow dt{font-size:12px;color:var(--muted)}.srow dd{margin:0;font-size:14px;font-weight:600}
+.srow p{margin:0}
+
+/* Настройки */
+.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.setsec{border-radius:18px;padding:18px;outline:1px solid var(--line);outline-offset:-1px}
+.setsec h2{margin:0 0 6px;font-size:18px}
+.setsec>.meta{margin:0 0 12px}
+.tgstate{background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:13.5px;margin:6px 0 4px}
+
+/* Ещё */
+.menu{list-style:none;margin:0;padding:0;border-radius:18px;overflow:hidden;background:var(--surface2)}
+.menu li+li{border-top:1px solid var(--line)}
+.menu button{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;text-align:left;padding:14px 16px;min-height:60px;font-size:18px}
+.menu b{display:block;font-size:16px;font-weight:600}.menu small{display:block;font-size:13px;color:var(--muted)}
+
+/* Участие в карточке события */
+.pp-blk{padding:10px 0;border-bottom:1px solid var(--line)}
+.pp-team{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.pp-mem{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border-radius:999px;padding:3px 4px 3px 3px;font-size:14px}
+.pp-mem i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--pink-soft);color:var(--plum);display:grid;place-items:center;font-size:10px;font-weight:700}
+.pp-mem button{border:0;background:none;width:24px;height:24px;border-radius:50%;font-size:11px;color:var(--muted)}
+.pp-add{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pp-add input{flex:1 1 120px;min-width:0;min-height:36px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px}
+.pp-blk textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;resize:vertical}
+.pp-links{list-style:none;margin:8px 0 0;padding:0}
+.pp-links li{display:flex;gap:10px;align-items:center;padding:4px 0;flex-wrap:wrap}
+.pp-links .meta{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@container app (max-width:1180px){.kanban{grid-template-columns:repeat(3,minmax(0,1fr))}.calwrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.setgrid,.slist{grid-template-columns:1fr}}
+@container app (max-width:700px){
+  .vh{margin-bottom:12px;gap:10px}.vh h1{font-size:26px}.vh p{display:none}.vh-act .hide-m{display:none}
+  .kanban{grid-template-columns:1fr;gap:10px}
+  .kcol{min-height:0}.kcol.empty{display:none}
+  .legend{margin:-4px 0 10px;font-size:12px;gap:4px 12px}
+  .agenda .reminder{margin-bottom:6px}
+  .stats{gap:8px}.stat{padding:12px}.stat b{font-size:30px}
+  .arow{grid-template-columns:1fr}.ar-side{align-items:flex-start}
+  .srow dl{grid-template-columns:1fr 1fr}
+  .setsec{padding:14px}
+}
+
+/* ---------- Адаптив ---------- */
+@container app (max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sections small{display:none}}
+@container app (max-width:700px){
+  .d-only{display:none!important}.m-only{display:revert!important}
+  .top{padding:8px 16px;gap:10px;border-bottom:0}.nav{display:none}
+  .top .right{margin-left:auto;display:flex;gap:8px}
+  .wrap{padding:6px 16px 24px}
+  .hello{display:none}
+  .hello h1{font-size:30px;letter-spacing:-.03em}
+  .hello p{display:none}
+  .fresh{margin-top:4px;font-size:12.5px;gap:2px 10px}
+  .sections{padding:4px;border-radius:14px;gap:2px;margin-bottom:14px}
+  .sections button{padding:7px 2px;min-height:44px;justify-content:center;text-align:center;border-radius:11px}
+  .sections .sic,.sections small{display:none}
+  .sections b{font-size:13.5px}
+  .sections b em{font-style:normal;color:var(--muted);font-weight:500;margin-left:3px}
+  .today{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+  .tile{min-height:0;padding:8px 6px;text-align:center;border-radius:12px}
+  .tile small,.tile b,.tile span{display:none}
+  .tile .mn{display:block;font-style:normal;font-weight:700;font-size:20px;line-height:1.1}
+  .tile .ml{display:block;font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.2}
+  .filters{gap:8px;padding-bottom:8px}
+  .search{flex-basis:100%}
+  .filters .fbtn{flex:1}
+  .filters .sortsel{flex:1;min-width:0}
+  .active{padding-bottom:10px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;padding:12px;border-radius:16px}
+  .card .cover{width:68px;height:68px;border-radius:14px;padding:0;overflow:hidden}
+  .card .cover .row{display:none}
+  .card .cover .mono{position:absolute;right:7px;bottom:7px;font-size:22px}
+  .card .cover.nocover .mono{font-size:10px;right:6px;bottom:6px;text-align:right}
+  .card .body{padding:0;gap:5px}
+  .card .org{font-size:12.5px}
+  .card .fav{width:34px;height:34px;font-size:15px;margin:-4px -4px 0 0}
+  .card .title{font-size:17px;line-height:1.2;letter-spacing:-.01em}
+  .card .facts,.card .chg{display:none}
+  .card .badges .bd{font-size:11.5px;padding:3px 7px}
+  .tabbar{display:flex;position:sticky;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);justify-content:space-around;padding:6px 6px 22px}
+  .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);min-width:62px;min-height:48px;padding:2px}
+  .tabbar button span.ic{display:grid;place-items:center;width:52px;height:30px;border-radius:15px}
+  .tabbar button[aria-current=page]{color:var(--ink);font-weight:650}
+  .tabbar button[aria-current=page] span.ic{background:var(--pink)}
+  .p-head{padding:4px 14px 4px 6px;border-bottom:0}
+  .p-cover{height:96px;margin:0 16px;border-radius:16px}
+  .p-body{padding:14px 16px 24px}
+  .p-title{font-size:26px}
+  .kv{grid-template-columns:1fr}.kv dt{border-bottom:0;padding-bottom:0;font-size:13px}.kv dd{padding-top:2px}
+}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kcard,.kcard .open{cursor:grab;user-select:none;-webkit-user-select:none}
+.kcard.moving{opacity:.35}.kcol.landing{outline:2px solid var(--pink-line);background:var(--pink-soft)}
+.kcol h2{flex-wrap:wrap;overflow-wrap:anywhere;gap:4px}.kc-top .meta{overflow-wrap:anywhere}
+.kcol.empty{display:block}.kc-top{position:relative}
+.grip{position:relative;z-index:2;touch-action:none;font-size:23px;margin-left:auto;padding:6px;color:var(--muted)}
+.fly{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;background:#f5c2d4;color:#351326;padding:14px 18px;font:600 16px system-ui;border-radius:16px;box-shadow:0 10px 24px #0002}
+.resultpick{border:0;border-radius:22px;padding:24px;font:15px system-ui;color-scheme:inherit}.resultpick::backdrop{background:#25182255;backdrop-filter:blur(5px)}
+.resultpick button{display:block;border:0;border-radius:14px;background:#fce9f0;color:#7a2e4b;padding:12px;width:100%;margin-top:5px}
+.planner{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,23%,350px);gap:22px;align-items:start}
+.paper,.schedule{border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 5px 24px #34132b06;background:var(--surface);min-width:0}
+.monthbar,.monthbar>div,.monthpick{display:flex;align-items:center;gap:7px}
+.monthbar{justify-content:space-between;margin-bottom:16px}
+.monthpick{position:relative;font-size:26px;font-weight:700;letter-spacing:-.04em}
+.monthpick span{font-weight:400;color:var(--muted)}.monthpick i{font:18px system-ui;color:var(--plum)}
+.monthpick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.monthpick:focus-within{outline:2px solid var(--focus);border-radius:9px}
+.monthbar button{height:36px;border:none;border-radius:20px;background:var(--surface2);min-width:36px;font-size:23px;color:var(--ink)}
+.monthbar button:nth-child(2){font-size:14px;padding:0 14px}
+.dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dates>span,.blank,.daybox{padding:5px;text-align:center;border:none;color:var(--ink);background:none}
+.dates>span,.blank,.dates>button:nth-child(7n),.dates>button:nth-child(7n-1){color:var(--muted)}
+.dates>span{font-size:13px;font-weight:500;padding-bottom:10px}
+.daybox,.blank{min-height:90px;border-radius:13px;display:flex;align-items:center;flex-direction:column;gap:4px;border-top:1px solid var(--line)}
+.blank{opacity:.42;padding-top:12px}
+.daybox b{font-weight:500;font-size:15px;width:30px;line-height:30px;border-radius:50%}
+.daybox.now b{background:var(--plum);color:var(--surface)}
+.monthbar button:hover,.daybox:hover{background:var(--surface2)}
+.daybox[aria-pressed=true]{background:var(--pink-soft);box-shadow:inset 0 0 0 1px var(--pink-line)}
+.pips{width:100%;display:grid;gap:3px}
+.calpill{display:flex;min-width:0;gap:6px;align-items:center;background:var(--surface2);border-radius:6px;padding:4px 5px;font-size:12px;color:var(--ink)}
+.calpill.k-reg{background:var(--pink-soft)}.calpill.k-final{background:var(--plum);color:var(--surface)}.calpill.k-final .mk{background:currentColor}
+.calpill .mk{width:6px;height:6px}.calpill span+span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calpill.old{text-decoration:line-through;opacity:.65}
+.paper .legend{margin:18px 0 0;justify-content:center}
+.schedule{background:var(--surface2);border-color:transparent}.schedule>small{color:var(--plum);font-weight:600;text-transform:capitalize}
+.schedule h2{font-size:28px;letter-spacing:-.04em;margin:4px 0 18px}.schedule h3{margin:22px 0 10px;font-size:16px}
+.entry{display:flex;text-align:left;width:100%;padding:14px;border:none;align-items:center;gap:12px;background:var(--surface);border-radius:15px;margin-top:7px;color:var(--ink)}
+.entry:hover{box-shadow:inset 0 0 0 1px var(--pink-line)}.entry>span+span{flex:1}.entry small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+@container app (max-width:980px){.planner{grid-template-columns:1fr;gap:12px}.daybox,.blank{min-height:68px}}
+@container app (max-width:700px){
+.paper,.schedule{padding:12px;border-radius:19px}.monthpick{font-size:18px;gap:4px}.monthbar>div{gap:3px}
+.monthbar button{min-width:32px;padding:0}.monthbar button:nth-child(2){font-size:12px;padding:0 7px}
+.dates{gap:1px}.daybox,.blank{min-height:48px;padding:2px 0;border:0}.blank{padding-top:9px}
+.pips{display:flex;justify-content:center;gap:5px}.pips .calpill{background:none;padding:0}.calpill span+span{display:none}.calpill.k-final .mk{background:var(--plum)}
+.paper .legend{font-size:11px;margin-top:10px}.schedule h2{font-size:22px;margin-bottom:8px}.kcol.empty .kc-empty{display:none}.kcol.empty h2{margin-bottom:4px}
+.stats .stat{padding:8px}.stats .stat small{display:none}.stats .stat span{font-size:13px}
+}
+.app.dark{
+ --bg:#101014;--surface:#202027;--surface2:#2c2b34;--ink:#fcf9fc;--muted:#cbc6d1;--line:#504c59;
+ --pink:#ffbad5;--pink-line:#e699ba;--pink-soft:#503042;--plum:#ffbdd9;--focus:#ffb1d0;
+ --c1:#fac3d7;--c1i:#d789a8;--c2:#583649;--c2i:#86546c;--c3:#303445;--c3i:#575d74;--c4:#723f59;--c4i:#ab708a}
+.dark .sections{background:#24232b}
+.dark .sections button[aria-current=page]{background:#503044;box-shadow:0 0 0 1px #bc7699}
+.dark .sections .sic{background-color:#37313e;color:#db9fb9;outline-color:#745267}
+.dark .sections button[aria-current=page] .sic{background-color:var(--pink);color:#773951}
+.dark .tabbar button[aria-current=page] .ic{color:var(--on-pink)}
+.dark .tile,.dark .kcard,.dark .stat,.dark .entry{box-shadow:inset 0 0 0 1px var(--line)}
+.dark .calpill.k-final{color:#2c1521}
+.card{outline:none}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 1px var(--line)}
+.card:hover::after,.card:focus-within::after{box-shadow:inset 0 0 0 1.5px var(--pink-line)}
+.card .open:focus-visible::after{outline-offset:-4px}
+.sortwrap,.kc-move{position:relative;display:flex;align-items:center}
+.sortwrap::after,.kc-move::after,.monthname i{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+.sortwrap::after,.kc-move::after{position:absolute;right:16px}
+.sortwrap .sortsel,.kc-move select{appearance:none;-webkit-appearance:none;padding:7px 35px 7px 14px;cursor:pointer;color:var(--ink);text-overflow:ellipsis}
+.monthbar .monthanchor{position:relative;display:block}
+.monthbar .monthanchor .monthname{display:flex;align-items:center;gap:7px;font-size:25px;font-weight:700;letter-spacing:-.04em;padding:0 9px;height:42px;background:transparent;border-radius:12px}
+.monthname span{font-weight:400;color:var(--muted)}
+.monthname i{color:var(--plum);margin-left:3px}
+.monthbar .monthanchor .monthname:is(:hover,[aria-expanded=true]){background:var(--surface2)}
+.monthname:focus:not(:focus-visible){outline:none}
+.monthchoices{position:absolute;top:calc(100% + 6px);left:0;z-index:12;padding:12px;width:min(330px,100cqw - 64px);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #150a2026;background:var(--surface)}
+.yr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.monthbar .choices button{font-size:14px;padding:0;height:40px;border-radius:11px;background:none}
+.monthbar .choices button:hover{background:var(--surface2)}
+.monthbar .choices button[aria-pressed=true]{background:var(--pink);color:var(--on-pink);font-weight:600}
+@container app (max-width:700px){
+ .screen>.app{display:flex;flex-direction:column;min-height:calc(100dvh - 44px)}
+ .app>.wrap{flex:1 0 auto;min-width:0}.app>.tabbar{flex:none;margin-top:auto}
+ .sections{grid-template-columns: .76fr .9fr 1fr 1.48fr;gap:4px}
+ .sections button{min-width:0;padding:6px 0}
+ .sections b{font-size:clamp(11px,3.3cqw,14px);white-space:nowrap;letter-spacing:-.02em}
+ .filters .sortwrap{flex:1;min-width:0}.filters .sortsel{width:100%;font-size:14px}
+ .filters .fbtn{box-sizing:border-box;flex:1 1 0;padding-inline:0}
+ .kanban .kcol.empty{display:none}
+ .kanban .kcol h2{display:none}
+ .kanban .kcol{padding:0;background:transparent}
+ .kanban .kcard{gap:9px;padding:15px;border-radius:18px}
+ .kanban .kc-move select{min-height:42px;font-size:14px}
+ .kanban .grip{padding:10px;margin:-8px -6px -8px auto}
+ .kanban .kc-note{line-height:1.45}
+ .monthbar .monthanchor .monthname{font-size:19px;padding:0 4px;gap:5px}
+ .monthbar .choices button{font-size:13px}
+ .monthbar{flex-wrap:wrap}
+}
+@container app (max-width:365px){
+ .sections{grid-template-columns:repeat(2,minmax(0,1fr))}.sections b{font-size:13px}
+ .filters .sortsel{font-size:13px;padding-left:9px;padding-right:25px}
+ .sortwrap::after{right:12px}
+ .monthbar .monthanchor .monthname{font-size:16px}
+}
+@container app (max-width:700px){
+ .kanban .kcol:not(.empty){display:contents}
+ .kanban .kcard{order:var(--rank);margin:0}
+ .kanban .grip{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;-webkit-touch-callout:none}
+ .kcard .open:focus:not(:focus-visible)::after{outline:none}
+ .kcard.landing{box-shadow:0 3px var(--plum)}
+ .kcard.landing.above{box-shadow:0 -3px var(--plum)}
+}
+.dropdock{position:fixed;z-index:5000;background:#fffafe;color:#261c22;box-shadow:0 6px 40px #23132230;border:1px solid #e8dbe2;padding:12px;border-radius:22px;font:600 14px system-ui;box-sizing:border-box}
+.dropdock.night{background:#24232b;color:#fff4fb;border-color:#645567}
+.dropdock>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+.dropdock span{display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent);height:44px;font-size:clamp(11px,3.35vw,13px);letter-spacing:-.02em}
+.dropdock span.landing{background:#ffbed6;color:#351326;box-shadow:inset 0 0 0 1px #bc7699}
+.fly{z-index:5100;max-width:65vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quickstage{margin-top:auto;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;font-size:14px;font-weight:600;background:var(--surface2);color:var(--ink);border-radius:14px;border:1px solid var(--line);padding:6px 12px}
+.quickstage>span{font-size:17px;color:var(--plum)}
+.quickstage.tracked,.quickstage:hover{background:var(--pink-soft);color:var(--plum);border-color:var(--pink-line)}
+.quickstage select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.quickstage:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.quickstage.tracked::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:4px}
+@container app (max-width:700px){.quickstage{margin-top:5px;font-size:13px;padding:4px;min-height:44px;gap:4px}}
+.proto{display:none!important}.screen>.app{min-height:100dvh}.weight{display:block;margin:18px 0}.weight input{display:block;width:100%;accent-color:var(--plum)}.weight output{float:right;color:var(--plum)}.match{font-size:13px;color:var(--plum);font-weight:550;line-height:1.45}.entry,.card,.panel{overflow-wrap:anywhere}.setsec .fgroup{margin-bottom:16px}
+.geo{margin:0 0 16px}.geo button{min-height:38px}.geo button[aria-pressed=true]{background:var(--pink);color:var(--on-pink)}
+@container app (max-width:700px){.geo{display:flex;width:100%;margin-bottom:10px}.geo button{flex:1 0 auto;font-size:13px;padding:6px}}
+</style>
+</head>
+<body>
+<div class="proto" id="proto" role="region" aria-label="Панель прототипа">
+  <b>AstraScout · пудра</b>
+  <button class="ptoggle" id="ptoggle" aria-expanded="false">Настройки прототипа</button>
+  <div class="grp" role="group" aria-label="Тема"><span>Тема</span><div class="seg" id="segT"><button data-t="light">Светлая</button><button data-t="dark">Тёмная</button></div></div>
+  <div class="grp devgrp" role="group" aria-label="Экран"><span>Экран</span><div class="seg" id="segD"><button data-d="desk">Mac 1440</button><button data-d="phone">iPhone 390</button></div></div>
+  <div class="grp"><label for="dataState" style="color:#a89ea3">Данные</label>
+    <select id="dataState"><option value="ok">Обычное состояние</option><option value="loading">Загрузка</option><option value="error">Сбой обновления</option><option value="empty">Пустой каталог</option></select></div>
+</div>
+
+<div class="device desk" id="device">
+  <div class="statusbar" id="statusbar" aria-hidden="true"><span>9:41</span><span class="island"></span><span class="ind"><i style="width:17px;height:11px;clip-path:polygon(0 100%,100% 0,100% 100%)"></i><i style="width:15px;height:11px;border-radius:50% 50% 2px 2px/80% 80% 2px 2px"></i><i style="width:25px;height:12px;border-radius:4px"></i></span></div>
+  <div class="screen" id="screen"><div class="app" id="app"></div></div>
+  <div class="drawer" id="drawer" aria-hidden="true"><div class="shade" data-close></div><div class="app panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle" tabindex="-1"></div></div>
+  <div class="sheetwrap" id="sheetwrap" aria-hidden="true"><div class="shade" data-sheetclose></div><div class="app sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Фильтры" tabindex="-1"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="homebar" id="homebar"></div>
+</div>
+
+<dialog class="add app" id="addDlg">
+  <h3>Добавить мероприятие</h3>
+  <div style="color:var(--muted);font-size:14px">Вставьте ссылку на анонс. Ручные правки потом не затрёт следующий импорт.</div>
+  <label class="sr" for="addUrl">Ссылка на анонс</label>
+  <input id="addUrl" type="url" placeholder="https://…">
+  <div class="row"><button class="btn ghost" data-dlg="manual">Заполнить форму</button><button class="btn ghost" data-dlg="cancel">Отмена</button><button class="btn primary" data-dlg="ok">Разобрать ссылку</button></div>
+</dialog>
+
+<script>
+/* ===================== Данные каталога ===================== */
+const DATA=__DATA__, SOURCES=DATA.sources, NOW=Date.now(), clock=new Date(NOW+10800000);
+const cloud=location.protocol==='https:';
+const local=location.protocol==='file:';
+const latest=SOURCES.map(x=>x.checked).sort().pop();
+const checked=t=>t?new Date(t).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'ожидаем сбор';
+
+localStorage.setItem('as.last',String(NOW));
+const clean=s=>String(s||'').replace(/[<>"&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;','&':'&amp;'}[c]));
+function mapEvent(x){
+ const region=x.note.match(/^Заявка: [^,]*, (\d\d?:\d\d) (CET|UTC\+8|UTC|PST)/);
+ const deadlineTime=region?region[1].padStart(5,'0'):x.time;
+ const offset=region?({CET:'+01:00','UTC+8':'+08:00',UTC:'+00:00',PST:'-08:00'})[region[2]]:'+03:00';
+ const regDate=x.deadline?x.deadline+'T'+(deadlineTime||'23:59')+':00'+offset:null;
+ const price=x.prize,kind=price?'money':'unknown';
+ const label=price?price[0].toLocaleString('ru-RU')+' '+({RUB:'₽',USD:'$',USDC:'USDC'}[price[1]]):'Не указан';
+ const stages=[];
+ if(regDate)stages.push({k:'reg',label:'Окончание регистрации',d:regDate,time:!!deadlineTime});
+ if(x.submit)stages.push({k:'submit',label:'Сдача решения',d:x.submit+(x.owner==='SmartSNG'?'T18:00:00':'T23:59:00')+'+03:00',time:x.owner==='SmartSNG'});
+ if(x.finalDate)stages.push({k:'final',label:'Финал',d:x.finalDate+'T12:00:00+03:00',time:false});
+ return {...x,mark:clean(x.org.slice(0,2).toUpperCase()),city:clean(x.city),listed:x.listed&&(!regDate||Date.parse(regDate)>NOW),
+ cover:['c1','c2','c3','c4'][parseInt(x.id.slice(-2),16)%4],
+ reg:{until:regDate,state:!x.listed||regDate&&Date.parse(regDate)<NOW?'closed':regDate?'open':'unknown',time:!!deadlineTime},
+ stages,prize:{kind,text:label,rub:price?price[0]*(price[1]==='RUB'?1:80):0},
+ isNew:NOW-Date.parse(x.added)<86400000,tracks:x.dirs,skills:[],extra:['Темы',x.dirs.join(', ')],
+ finalNote:clean([x.final?'Финал — '+x.final:'',x.city,x.format==='online'?'Онлайн':'',x.note].filter(Boolean).join(' · ')||'Уточните у организатора'),
+ elig:[['Условия',clean(x.eligibility||'См. страницу события')]],desc:clean(x.desc),
+ prizes:[['Фонд',clean(x.prizeNote||label)]],sources:[{n:x.owner,w:checked(x.checked)}]};
+}
+const EVENTS=DATA.events.map(mapEvent);
+const DEFAULT_FAV={},DEFAULT_PERSONAL={};
+const criteria={campus:'Организатор — вуз или российский бигтех',feed:'Changellenge, HackList и Codenrock',student:'Для студентов',prize:'Размер призов',final:'Онлайн или финал в Москве',prestige:'Приоритетные организаторы',interest:'Мои направления'};
+const defaults={campus:50,feed:45,student:25,prize:30,final:25,prestige:10,interest:10};
+function origin(e){
+ if(e.publisherOnly)return '';
+ const name=e.org.toLowerCase().replace(/ё/g,'е');
+ const match=pattern=>new RegExp('(?:^|[^а-яa-z0-9])(?:'+pattern+')(?:$|[^а-яa-z0-9])').test(name);
+ if(match('университет[а-я]*|институт[а-я]*|академи[а-я]+|вшэ|вышк[аи]|мгу|мфти|итмо|ниу|рудн|мифи|ранхигс|мгту|мисис|спбгу|маи|мгимо|рэш|вуз[а-я]*|сколтех[а-я]*|hse|university|физтех[а-я]*|иннополис[а-я]*'))return 'Вуз';
+ if(match('яндекс[а-я]*|yandex|сбер(?:банк)?[а-я]*|sber(?:bank)?|vk|вконтакте|вк|т[ -]?банк[а-я]*|тинькофф|t[ -]?bank|tinkoff|ozon|озон[а-я]*|авито|avito|мтс|ростелеком[а-я]*|wildberries|альфа[ -]?банк[а-я]*|втб|контур[а-я]*|2гис|2gis|positive technologies|1с'))return 'Бигтех РФ';
+ return '';
+}
+function outsideMoscow(e){
+ const city=(e.final||(['hybrid','offline'].includes(e.format)?e.city:'')||'').trim();
+ return Boolean(city&&!/москв[ае]|онлайн|online|уточня|неизвест|не указан/i.test(city));
+}
+function international(e){
+ if(e.country)return !['RU','Россия'].includes(e.country);
+ return ['ZeroHub','SmartSNG'].includes(e.owner)||/международный онлайн|global hackathon|international hackathon/i.test(e.title);
+}
+function geoTabs(){
+ const pool=EVENTS.filter(e=>e.listed);
+ const abroad=pool.filter(international).length;
+ return `<nav class="segm geo" aria-label="География"><button data-geo="ru" aria-pressed="${S.geo==='ru'}">Россия · ${pool.length-abroad}</button><button data-geo="world" aria-pressed="${S.geo==='world'}">Международные · ${abroad}</button></nav>`;
+}
+function points(e){
+ const w=S.weights,amount=e.prize.rub;
+ const target=['Хакатон','Кейс-чемпионат','Продуктовый чемпионат'].includes(e.type);
+ const featured=['Changellenge','HackList','Codenrock'].includes(e.owner);
+ return [
+ [target&&origin(e)?w.campus:0,origin(e)],
+ [target&&featured?w.feed:0,e.owner],
+ [e.student?w.student:0,'Студентам'],
+ [amount?Math.round(w.prize*Math.min(1,Math.sqrt(amount/1000000))):0,'Призы'],
+ [!outsideMoscow(e)&&(e.final==='Москва'||e.format==='online'||e.final==='Онлайн')?w.final:0,e.final==='Москва'?'Финал в Москве':'Онлайн'],
+ [!e.publisherOnly&&S.preferred.includes(e.org)?w.prestige:0,'Организатор в приоритете'],
+ [e.dirs.some(d=>S.interests.includes(d))?w.interest:0,'Мои темы']
+ ].filter(v=>v[0]>0);
+}
+function priority(e){return points(e).reduce((a,p)=>a+p[0],0)-(e.access==='check'?28:0)-(e.deadline?0:12)-(e.stale?15:0)}
+function explain(e){
+ const a=points(e).map(([v,n])=>n+' +'+v);
+ if(outsideMoscow(e))a.unshift('Ниже в выдаче · поездка в другой город');
+ if(e.access==='check')a.push('Допуск не подтверждён −28');
+ if(!e.deadline)a.push('Нет точной даты −12');
+ if(e.stale)a.push('Сбой источника −15');
+ return '<div class="match">'+(a.join(' · ')||'Базовый приоритет')+'</div>';
+}
+function rankSettings(){
+ return `<section class="setsec"><h2>Порядок «Для меня»</h2><p class="meta">Ниже идут события с поездкой из Москвы, затем с ограничениями по допуску. Тип сам по себе баллов не даёт. Бонусы за площадку и тип организатора действуют только для хакатонов и кейс-чемпионатов. Задай вес каждого признака. Чем выше число, тем сильнее его влияние. Неизвестный приз не даёт баллов. Для сравнения призов условно считаем 1 USD или USDC за 80 ₽. Максимум за фонд от 1 млн ₽.</p>
+ ${Object.keys(criteria).map(k=>`<label class="weight">${criteria[k]} <output>${S.weights[k]}</output><input type="range" min="0" max="50" step="5" data-weight="${k}" value="${S.weights[k]}"></label>`).join('')}
+ <h3>Приоритетные организаторы</h3><p class="meta">Твой личный список для оценки престижа. Площадки с неизвестным организатором не учитываются.</p>
+ <div class="fgroup">${[...new Set(EVENTS.filter(e=>e.listed&&!e.org.includes('.')&&!['Codenrock','HackList','Changellenge'].includes(e.org)).map(e=>e.org))].map(n=>`<button class="chip" data-org="${esc(n)}" aria-pressed="${S.preferred.includes(n)}">${esc(n)}</button>`).join('')}</div>
+ <button class="btn sm" data-nav="catalog">Посмотреть подборку</button></section>`
+}
+document.addEventListener('input',ev=>{const el=ev.target;if(el.dataset.weight){S.weights[el.dataset.weight]=+el.value;el.previousElementSibling.textContent=el.value;save()}});
+async function updateFeed(b){
+ if(cloud)return location.reload();
+ b.disabled=true;b.textContent='Обновляем…';
+ try{const res=await fetch('/api/refresh',{method:'POST',headers:{'X-AstraScout':'refresh'}});
+ if(res.ok)return location.reload();
+ toast(res.status===429?'Подождите минуту между проверками':'Не удалось обновить')}
+ catch{toast('Проверьте, запущен ли AstraScout на Mac')}
+ finally{b.disabled=false;b.textContent='Обновить'}
+}
+function sourceScreen(){
+ return viewHead('Источники',cloud?'Каталог обновляется ежедневно в GitHub Actions. При сбое сохраняем последние доступные данные.':local?'Снимок каталога. Для обновления запустите AstraScout на Mac.':'Проверяем раз в день, пока запущен локальный сервер. При сбое сохраняем последний успешный результат.',cloud?'<button class="btn" data-refresh>Перезагрузить</button>':local?'':'<button class="btn" data-refresh>Обновить</button>')+
+ '<div class="slist">'+SOURCES.map(s=>`<section class="setsec"><h2><a class="link" target="_blank" rel="noopener" href="${esc(s.url)}">${esc(s.name)} ↗</a></h2><p>${s.mode?esc(s.mode)+' · ':''}${s.error?'Обновить не удалось · показываем сохранённые данные':'Получено событий: '+s.count}</p>${s.review?.length?'<p>Проверить срок заявки</p>'+s.review.map(r=>`<p><a class="link" target="_blank" rel="noopener" href="${esc(r.url)}">${esc(r.title)} ↗</a></p>`).join(''):''}<small>${checked(s.checked)} МСК</small></section>`).join('')+'</div>'
+}
+
+
+
+
+
+
+
+
+const INTERESTS = ['Финтех','Продукт','Данные'];
+
+const SECTIONS = [
+  {k:'all', name:'Все', short:'Все', h1:'Куда успеваем подать заявку', sub:'Сначала хаки и кейсы от вузов и российского бигтеха, а также с Changellenge, HackList и Codenrock.'},
+  {k:'hack', name:'Хакатоны', short:'Хаки', h1:'Хакатоны', sub:'Командная разработка: треки, стек, сроки сдачи решения.'},
+  {k:'case', name:'Кейс-чемпионаты', short:'Кейсы', h1:'Кейс-чемпионаты', sub:'Кейсовые и продуктовые чемпионаты, бизнес-игры. Важно, где проходит финал.'},
+  {k:'olymp', name:'Олимпиады и турниры', short:'Олимпиады', h1:'Олимпиады', sub:'Обычно индивидуальные. Смотрим туры, допуск и что даёт диплом.'}
+];
+const sectionOf = e => e.type==='Хакатон' ? 'hack' : ['Олимпиада','Соревнование'].includes(e.type) ? 'olymp' : 'case';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const STEPS = [['discuss','Обсуждаем'],['registered','Зарегистрировались'],['wait','Ждём отбора'],['playing','Участвуем'],['final','В финале'],['won','Победили']];
+const ALT_STEPS = [['failed','Не прошли'],['declined','Отказались']];
+const FORMAT = {online:'Онлайн', offline:'Очно', hybrid:'Гибрид'};
+
+
+
+
+/* ===================== Иконки ===================== */
+const IC = {
+  grid:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+  star:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></svg>',
+  flag:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h11l-2 4 2 4H5"/></svg>',
+  cal:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  dots:'<svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg>',
+  search:'<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
+  plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  back:'<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  share:'<svg class="i" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M6 11H5v9.5h14V11h-1"/></svg>',
+  filter:'<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
+  close:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+
+
+/* ===================== Данные для новых экранов (вымышленные) ===================== */
+const ARCHIVE=[];
+
+
+
+
+
+
+
+
+
+
+
+const RESULT = {won:['Победили','★'], final:['В финале','◆'], failed:['Не прошли','✕'], declined:['Отказались','—'], playing:['Участвовали','▶']};
+const WD = ['пн','вт','ср','чт','пт','сб','вс'];
+const WD_L = ['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'];
+const KIND = {reg:'Регистрация', select:'Отбор', submit:'Сдача решения', final:'Финал'};
+const DEFAULT_PART={};
+
+
+
+
+/* ===================== Общие куски экранов ===================== */
+const isMore = v => ['more','arch','src','set'].includes(v);
+function viewHead(title, sub, actions=''){
+  return `<div class="vh"><div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${actions?`<div class="vh-act">${actions}</div>`:''}</div>`;
+}
+function wd(iso){ const t = msk(iso); return (new Date(Date.UTC(t.y,t.m,t.d)).getUTCDay()+6)%7; }
+function nextStage(e){ return e.stages.filter(s=>Date.parse(s.d)>=NOW).sort((a,b)=>Date.parse(a.d)-Date.parse(b.d))[0]; }
+function stageKind(s){ return s.k==='reg' ? 'reg' : s.k==='final' ? 'final' : /отбор/i.test(s.label) ? 'select' : 'submit'; }
+function initials(n){ return n.split(' ').map(x=>x[0]).join('').slice(0,2); }
+function part(id){ return S.part[id] || {team:[], notes:'', links:[]}; }
+function sw(key, on, label, sub=''){ return `<button class="switch" role="switch" aria-checked="${on}" data-sw="${key}"><span class="sw-t"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><span class="sw-k" aria-hidden="true"></span></button>`; }
+
+/* ===================== Мои участия ===================== */
+let drag=null;
+function mobileDock(a){
+ const surface=document.getElementById('screen').getBoundingClientRect();
+ const panel=document.createElement('div');
+ panel.className='dropdock'+(S.theme==='dark'?' night':'');
+ panel.innerHTML='Перенести на этап<div>'+Array.from(document.querySelectorAll('.kanban .kcol'),el=>'<span data-col="'+el.dataset.col+'">'+el.getAttribute('aria-label')+'</span>').join('')+'</div>';
+ panel.style.width=(surface.width-20)+'px';panel.style.left=(surface.left+10)+'px';
+ document.body.append(panel);
+ const top=Math.max(surface.top,0)+8,bottom=Math.min(surface.bottom,innerHeight)-8;
+ panel.style.top=Math.max(top,a.y<(top+bottom)/2?bottom-panel.offsetHeight:top)+'px';
+ a.dock=panel;
+}
+function dropAt(a,x,y){
+ const el=document.elementFromPoint(x,y);
+ if(!a.dock)return el?.closest('.kcol');
+ const t=el?.closest('.dropdock span,.kcard');
+ return t===a.card?null:t;
+}
+function orderOf(card){return Number(card.style.getPropertyValue('--rank'))}
+
+function dragEnd(){
+ if(!drag)return;
+ cancelAnimationFrame(drag.raf);
+ drag.card.closest('.kanban')?.classList.remove('dragging');
+ drag.card.classList.remove('moving');
+ drag.target?.classList.remove('landing','above');drag.dock?.remove();
+ drag.copy?.remove();drag=null;
+}
+function dragPos(){
+ const a=drag;if(!a)return;
+ a.copy.style.transform='translate('+ (a.x-35)+'px,'+(a.y-22)+'px) rotate(-3deg)';
+ if(a.dock)a.copy.style.transform='translate('+Math.max(4,Math.min(innerWidth-a.copy.offsetWidth-4,a.x-a.copy.offsetWidth/2))+'px,'+ (a.y<85?a.y+34:a.y-80)+'px) rotate(-2deg)';
+ const target=dropAt(a,a.x,a.y);
+ if(a.target!==target){a.target?.classList.remove('landing','above');a.target=target;target?.classList.add('landing')}
+ if(target?.matches('.kcard'))target.classList.toggle('above',orderOf(target)<orderOf(a.card));
+ const screen=document.querySelector('.phone .screen'),rect=screen?.getBoundingClientRect();
+ const speed=a.y<Math.max(0,rect?.top||0)+60?-10:a.y>Math.min(innerHeight,rect?.bottom||innerHeight)-80?10:0;
+ if(speed&&!a.dock?.contains(document.elementFromPoint(a.x,a.y)))(screen||window).scrollBy(0,speed);
+ a.raf=requestAnimationFrame(dragPos);
+}
+document.addEventListener('pointerdown',e=>{
+ const card=e.target.closest('.kcard');
+ if(!card||e.button!==0||!e.isPrimary||e.target.closest('select,label')||(e.pointerType!=='mouse'&&!e.target.closest('.grip')))return;
+ drag={card,x:e.clientX,y:e.clientY,id:e.pointerId};
+});
+document.addEventListener('pointermove',e=>{
+ const a=drag;if(!a||e.pointerId!==a.id)return;
+ if(!a.copy){
+  if(Math.hypot(e.clientX-a.x,e.clientY-a.y)<6)return;
+  a.card.setPointerCapture(e.pointerId);
+  a.copy=document.createElement('div');a.copy.className='fly';a.copy.textContent=a.card.querySelector('h3').textContent;
+  document.body.append(a.copy);a.card.classList.add('moving');if(document.getElementById('screen').clientWidth<=700)mobileDock(a);dragPos();
+ }
+ a.x=e.clientX;a.y=e.clientY;
+});
+document.addEventListener('pointerup',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const {card,copy}=drag;if(!copy)return dragEnd();
+ const target=dropAt(drag,e.clientX,e.clientY),dest=target?.dataset.col;dragEnd();
+ if(target?.matches('.kcard')){
+  const cards=[...document.querySelectorAll('.kanban .kcard')].sort((a,b)=>orderOf(a)-orderOf(b));
+  const pos=cards.indexOf(target);
+  cards.splice(cards.indexOf(card),1);cards.splice(pos,0,card);
+  S.mineOrder=cards.map(c=>c.querySelector('select').dataset.move);
+  return render();
+ }
+ const select=card.querySelector('select');
+ if(!dest||dest===card.closest('.kcol').dataset.col)return;
+ if(dest==='done'){
+  const dialog=document.createElement('dialog');dialog.className='resultpick';
+  dialog.innerHTML='<h3>Чем закончилось соревнование?</h3><form method="dialog">'+[['won','Победили'],...ALT_STEPS,['','Отмена']].map(([v,n])=>'<button value="'+v+'">'+n+'</button>').join('')+'</form>';
+  document.body.append(dialog);dialog.onclose=()=>{if(dialog.returnValue){select.value=dialog.returnValue;select.dispatchEvent(new Event('change',{bubbles:true}))}dialog.remove()};dialog.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.preventDefault();dialog.close(b.value)});dialog.showModal();
+ }else{select.value=dest;select.dispatchEvent(new Event('change',{bubbles:true}))}
+});
+window.addEventListener('blur',dragEnd);
+window.addEventListener('resize',dragEnd);
+document.addEventListener('pointercancel',dragEnd);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dragEnd()});
+
+function viewMine(){
+  const cols = [['discuss','Обсуждаем'],['registered','Зарегистрировались'],['wait','Ждём отбора'],['playing','Участвуем'],['final','В финале'],['done','Итог']];
+  const items = EVENTS.filter(e=>S.personal[e.id]);
+  const col = k => items.filter(e => k==='done' ? ['won','failed','declined'].includes(S.personal[e.id]) : S.personal[e.id]===k);
+  const order=[...new Set([...(S.mineOrder||[]),...cols.flatMap(([k])=>col(k).map(e=>e.id))])];
+  const kcard = e => { const p = part(e.id), ns = nextStage(e), st = S.personal[e.id];
+    return `<article class="kcard" style="--rank:${order.indexOf(e.id)}">
+      <div class="kc-top">${markHtml(e)}<span class="meta">${e.type}</span><span class="grip" title="Перетащить">⠿</span></div>
+      <h3><button class="open" data-open="${e.id}">${esc(e.title)}</button></h3>
+      ${ns?`<div class="kc-next"><span class="mk k-${stageKind(ns)}" aria-hidden="true"></span>${KIND[stageKind(ns)]} · <b>${fdate(ns.d,ns.time,true)}</b></div>`:''}
+      ${p.team.length?`<div class="avatars" aria-label="Команда: ${esc(p.team.join(', '))}">${p.team.slice(0,5).map(n=>`<span title="${esc(n)}">${esc(initials(n))}</span>`).join('')}<em>${p.team.length} ${plural(p.team.length,'человек','человека','человек')}</em></div>`:''}
+      ${p.notes?`<p class="kc-note">${esc(p.notes)}</p>`:''}
+      <label class="kc-move"><span class="sr">Этап для ${esc(e.title)}</span><select data-move="${e.id}">${STEPS.concat(ALT_STEPS).map(([k,l])=>`<option value="${k}" ${st===k?'selected':''}>${l}</option>`).join('')}</select></label>
+    </article>`; };
+  const total = items.length;
+  return viewHead('Мои участия', total ? `${total} ${plural(total,'событие','события','событий')} в работе. Перетащите карточку на нужный этап.` : 'Пока ничего. Отметьте статус в карточке события.',
+      `<button class="btn sm hide-m" data-nav="catalog">Найти в каталоге</button>`)
+    + `<div class="kanban">${cols.map(([k,l])=>{ const list = col(k); return `<section data-col="${k}" class="kcol ${list.length?'':'empty'}" aria-label="${l}"><h2>${l} <span>${list.length}</span></h2>${list.length?list.map(kcard).join(''):'<p class="kc-empty">Пусто</p>'}</section>`; }).join('')}</div>`;
+}
+
+/* ===================== Календарь ===================== */
+function calItems(){
+  const pool = S.calScope==='mine' ? EVENTS.filter(e=>S.personal[e.id]||S.fav[e.id]) : EVENTS;
+  const out = [];
+  pool.filter(e=>e.listed||S.personal[e.id]||S.fav[e.id]).forEach(e => {
+    e.stages.forEach(s => out.push({e, s, kind:stageKind(s), d:s.d, time:s.time}));
+    if (e.change) out.push({e, s:{label:'Регистрация (было)', d:e.reg.prev}, kind:'reg', d:e.reg.prev, ghost:true});
+  });
+  return out.sort((a,b)=>Date.parse(a.d)-Date.parse(b.d));
+}
+const MONTH_NAMES='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ');
+function viewCal(){
+ const [y,m]=S.calMonth.split('-').map(Number), today=msk(new Date(NOW).toISOString());
+ const first=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ const current=y===today.y&&m===today.m,items=calItems(), by={};
+ for(const it of items){const t=msk(it.d);if(t.y===y&&t.m===m)(by[t.d]??=[]).push(it)}
+ const active=S.calDay|| (current?today.d:+Object.keys(by)[0]||1);
+ const selected=by[active]||[];
+ const cells=Array.from({length:Math.ceil((first+days)/7)*7},(_,i)=>{
+ const d=i-first+1, list=by[d]||[], now=current&&d===today.d;
+ if(d<1||d>days)return '<div class="blank" aria-hidden="true">'+new Date(Date.UTC(y,m,d)).getUTCDate()+'</div>';
+ return `<button class="daybox ${now?'now':''}" data-day="${d}" aria-label="${d} ${MON[m]}, сроков: ${list.length}" aria-pressed="${d===active}" ${now?'aria-current="date"':''}><b>${d}</b><span class="pips">${list.slice(0,3).map(it=>`<span class="calpill k-${it.kind} ${it.ghost?'old':''}"><span class="mk k-${it.kind}"></span><span>${esc(it.e.title)}</span></span>`).join('')}${list.length>3?'<small>+'+(list.length-3)+'</small>':''}</span></button>`
+ }).join('');
+ const entry=(it,short=false)=>`<button class="entry" data-open="${it.e.id}"><span class="mk k-${it.kind}"></span><span><b>${esc(it.e.title)}</b><small>${short?fdate(it.d,false,true)+' · ':''}${esc(it.s.label)}${it.ghost?' → '+fdate(it.e.reg.until,false):it.time?' · '+fdate(it.d,true).split(', ')[1]:' · время не указано'}</small>${!short?'<small>'+esc(it.e.type)+'</small>':''}</span>›</button>`;
+ const later=items.filter(it=>!it.ghost&&dayIndex(it.d)>Date.UTC(y,m,active)/86400000).slice(0,3);
+ const step=n=>{const t=new Date(Date.UTC(y,m+n,1));return t.getUTCFullYear()+'-'+t.getUTCMonth()};
+ return viewHead('Календарь','',`<div class="segm"><button data-scope="all" aria-pressed="${S.calScope==='all'}">Все события</button><button data-scope="mine" aria-pressed="${S.calScope==='mine'}">Мои и избранное</button></div><button class="btn sm" data-icsall>${IC.cal} Экспорт .ics</button>`)+
+ `<div class="planner"><section class="paper"><div class="monthbar">
+ <div class="monthanchor"><button class="monthname" id="monthpick" aria-expanded="false" aria-controls="monthchoices">${MONTH_NAMES[m]} <span>${y}</span><i></i></button><div class="monthchoices" id="monthchoices" hidden></div></div>
+ <div><button data-month="${step(-1)}" aria-label="Предыдущий месяц">‹</button><button data-month="today">Сегодня</button><button data-month="${step(1)}" aria-label="Следующий месяц">›</button></div></div>
+ <div class="dates">${WD.map(w=>'<span>'+w+'</span>').join('')}${cells}</div>
+ <div class="legend">${Object.entries(KIND).map(([k,l])=>`<span><span class="mk k-${k}"></span>${l}</span>`).join('')}</div></section>
+ <aside class="schedule" aria-live="polite"><small>${WD_L[(first+active-1)%7]}${current&&active===today.d?' · сегодня':''}</small><h2>${active} ${MON[m]}</h2>
+ ${selected.map(it=>entry(it)).join('')||'<p class="meta">На эту дату событий нет</p>'}
+ ${later.length?'<h3>Далее</h3>'+later.map(it=>entry(it,true)).join(''):''}</aside></div>`;
+}
+function monthMenu(year){
+ const toggle=document.getElementById('monthpick'),box=document.getElementById('monthchoices');
+ if(!box)return;
+ box.hidden=!year;toggle.setAttribute('aria-expanded',String(!!year));
+ if(!year)return;
+ box.innerHTML=`<div class="yr"><button data-year="${year-1}" aria-label="Предыдущий год">‹</button><b>${year}</b><button data-year="${year+1}" aria-label="Следующий год">›</button></div><div class="choices">${MONTH_NAMES.map((n,j)=>`<button data-choose="${year}-${j}" aria-pressed="${S.calMonth===year+'-'+j}">${n}</button>`).join('')}</div>`;
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');
+ if(!document.getElementById('monthpick'))return;
+ if(b?.id==='monthpick')return monthMenu(document.getElementById('monthchoices').hidden?+S.calMonth.split('-')[0]:0);
+ if(b?.dataset.year){monthMenu(+b.dataset.year);return}
+ if(b?.dataset.choose){changeMonth(b.dataset.choose);document.getElementById('monthpick').focus({preventScroll:true});return}
+ if(!ev.target.closest('.monthanchor'))monthMenu(0);
+});
+document.addEventListener('focusin',ev=>{if(!ev.target.closest('.monthanchor'))monthMenu(0)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&document.querySelector('.monthchoices:not([hidden])')){monthMenu(0);document.getElementById('monthpick').focus()}});
+function changeMonth(key){
+ const t=msk(new Date(NOW).toISOString());
+ S.calMonth=key==='today'?t.y+'-'+t.m:key;
+ S.calDay=null;render();
+}
+function icsMany(){
+  const z = iso => new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const day = iso => { const t = msk(iso); return t.y+pad(t.m+1)+pad(t.d); };
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AstraScout//prototype//RU'];
+  const its = calItems().filter(it=>!it.ghost);
+  its.forEach((it,i)=>lines.push('BEGIN:VEVENT','UID:'+it.e.id+'-all-'+i+'@astrascout.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z', it.time?'DTSTART:'+z(it.d):'DTSTART;VALUE=DATE:'+day(it.d),'SUMMARY:'+it.e.title+' — '+it.s.label,'END:VEVENT'));
+  lines.push('END:VCALENDAR');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'})); a.download = 'astrascout.ics'; a.click();
+  toast('Скачан astrascout.ics — '+its.length+' '+plural(its.length,'срок','срока','сроков'));
+}
+
+/* ===================== Архив и статистика ===================== */
+function viewArch(){
+ ARCHIVE.length=0;
+ for(const e of EVENTS){const result=S.personal[e.id];if(!['won','failed','declined'].includes(result))continue;
+ const p=part(e.id);ARCHIVE.push({id:e.id,title:e.title,type:e.type,mark:'',result,place:'',when:e.deadline||'',team:p.team.map(esc),notes:p.notes,materials:p.links})}
+
+  const groups={played:ARCHIVE.filter(a=>a.result!=='declined'),final:ARCHIVE.filter(a=>['final','won'].includes(a.result)),won:ARCHIVE.filter(a=>a.result==='won')};
+  const shown=groups[S.archiveFilter]||ARCHIVE;
+  const stat=(key,forms,sub)=>{
+    const n=groups[key].length;
+    return `<button class="stat" data-archive="${key}" aria-pressed="${S.archiveFilter===key}"><b>${n}</b><span>${plural(n,...forms)}</span><small>${sub}</small></button>`;
+  };
+  const row = a => { const cur = EVENTS.find(e=>e.id===a.series), on = !!S.follow[a.series||a.id];
+    return `<article class="arow">
+      <div class="ar-main">
+        <div class="ar-top"><span class="mark" aria-hidden="true">${a.mark}</span><span class="meta">${a.type} · ${a.when}</span></div>
+        <h3>${esc(a.title)}</h3>
+        <div class="ar-res r-${a.result}"><span aria-hidden="true">${RESULT[a.result][1]}</span> ${RESULT[a.result][0]} · ${esc(a.place)}</div>
+      </div>
+      <div class="ar-side">
+        ${cur?`<button class="btn sm" data-open="${cur.id}">Сезон 2027 в каталоге →</button>`:''}
+        ${sw('follow:'+(a.series||a.id), on, 'Следить за новым сезоном')}
+      </div>
+      ${a.team.length||a.notes||a.materials.length?`<details class="ar-more"><summary>Заметки, команда и материалы</summary>
+        ${a.team.length?`<p><span class="meta">Команда:</span> ${a.team.join(', ')}</p>`:''}
+        ${a.notes?`<p>${esc(a.notes)}</p>`:''}
+        ${a.materials.length?`<ul>${a.materials.map(([t,u])=>`<li><a class="link" href="${esc(/^https?:\/\//i.test(u)?u:"https://"+u)}" target="_blank" rel="noopener">${esc(t)} ↗</a> <span class="meta">${esc(u)}</span></li>`).join('')}</ul>`:''}
+      </details>`:''}
+    </article>`; };
+  return viewHead('Архив и статистика', 'Прошлые сезоны с результатами и материалами. Заметки остаются привязаны к своему выпуску.')
+    + `<div class="stats">${stat('played',['участие','участия','участий'],'без учёта отказов')}${stat('final',['финал','финала','финалов'],'включая победы')}${stat('won',['победа','победы','побед'],groups.won.length===1?esc(groups.won[0].title):'выигранные соревнования')}</div>
+    <div class="alist" aria-live="polite">${shown.map(row).join('')||'<p>Пока нет соревнований с таким результатом</p>'}</div>`;
+}
+
+/* ===================== Источники ===================== */
+function viewSrc(){return sourceScreen()}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===================== Настройки ===================== */
+function viewSet(){
+  const N = S.notif, allDirs = [...new Set(EVENTS.flatMap(e=>e.dirs))];
+  return viewHead('Настройки', 'Всё хранится локально на этом Mac.')
+    + `<div class="setgrid">${rankSettings()}
+    <section class="setsec"><h2>Интересы</h2><p class="meta">Влияют на порядок «Для меня» и на уведомления, если включить ограничение. Остальные события не скрываются.</p>
+      <div class="fgroup">${allDirs.map(d=>`<button class="chip" data-interest="${d}" aria-pressed="${S.interests.includes(d)}">${d}</button>`).join('')}</div></section>
+    <section class="setsec"><h2>Тема</h2>
+      <div class="segm" role="group" aria-label="Тема"><button data-t="light" aria-pressed="${S.theme==='light'}">Светлая</button><button data-t="dark" aria-pressed="${S.theme==='dark'}">Тёмная</button></div></section>
+    <section class="setsec"><h2>Уведомления в Telegram</h2>
+      <div class="tgstate"><b>Бот не подключён.</b> Он появится в следующей версии — настройки сохранятся.</div>
+      ${sw('n:news', N.news, 'Новые события', 'Как только появятся в каталоге')}
+      <div class="swrow"><span class="sw-t"><b>Подборка</b><small>Список новинок одним сообщением</small></span>
+        <div class="segm sm" role="group" aria-label="Подборка">${[['off','Нет'],['day','За день'],['week','За неделю']].map(([k,l])=>`<button data-digest="${k}" aria-pressed="${N.digest===k}">${l}</button>`).join('')}</div></div>
+      <div class="swrow"><span class="sw-t"><b>Напоминания о сроках</b><small>Регистрация, сдача, финал</small></span>
+        <div class="fgroup">${[['3d','За 3 дня'],['1d','За день'],['0d','В день']].map(([k,l])=>`<button class="chip" data-remind="${k}" aria-pressed="${N.remind.includes(k)}">${l}</button>`).join('')}</div></div>
+      ${sw('n:changes', N.changes, 'Изменения условий', 'Перенос сроков, смена формата и призов')}
+      ${sw('n:only', N.only, 'Только по моим интересам', 'Касается новинок и подборок')}
+    </section>
+    <section class="setsec"><h2>Данные</h2>
+<p>${cloud?'Каталог обновляется ежедневно в облаке.':local?'Снимок каталога. Обновление доступно на локальном сервере.':'Сбор раз в сутки при запущенном сервере. Каталог хранится в SQLite.'} Избранное, настройки и статусы хранятся в этом браузере.</p><button class="btn sm" data-nav="src">Источники</button></section>
+
+    </div>`;
+}
+
+/* ===================== «Ещё» (телефон) ===================== */
+function viewMore(){
+  const err = S.data==='error';
+  const item = (k, t, s) => `<li><button data-nav="${k}"><span><b>${t}</b><small>${s}</small></span><span aria-hidden="true">›</span></button></li>`;
+  return viewHead('Ещё')
+    + `<ul class="menu">
+      ${item('arch','Архив и статистика', `${ARCHIVE.filter(a=>a.result!=='declined').length} участия · ${ARCHIVE.filter(a=>a.result==='won').length} победа`)}
+      ${item('src','Источники', checked(latest))}
+      ${item('set','Настройки', 'Интересы, тема, уведомления')}
+    </ul>
+`;
+}
+const VIEWS = {mine:viewMine, cal:viewCal, arch:viewArch, src:viewSrc, set:viewSet, more:viewMore};
+
+/* ===================== Блок участия в карточке события ===================== */
+function partSection(e){
+  const p = part(e.id);
+  return `<section class="p-sec" id="pPart"><h3>Команда и материалы <small>для этого выпуска</small></h3>
+    <div class="pp-blk"><div class="meta">Команда · ${p.team.length} ${!e.team[0]?'': 'из '+(e.team[1]===1?'1':e.team[0]+'–'+e.team[1])}</div>
+      <div class="pp-team">${p.team.map(n=>`<span class="pp-mem"><i aria-hidden="true">${esc(initials(n))}</i>${esc(n)}<button data-rmmem="${esc(n)}" data-id="${e.id}" aria-label="Убрать ${esc(n)}">✕</button></span>`).join('')}
+        <form class="pp-add" data-addmem="${e.id}"><label class="sr" for="mem-${e.id}">Имя участника</label><input id="mem-${e.id}" placeholder="Имя" autocomplete="off"><button class="btn sm">Добавить</button></form></div></div>
+    <div class="pp-blk"><label class="meta" for="note-${e.id}">Заметки</label>
+      <textarea id="note-${e.id}" data-note="${e.id}" rows="3" placeholder="Что решили, кто за что отвечает">${esc(p.notes)}</textarea></div>
+    <div class="pp-blk"><div class="meta">Материалы — презентации, GitHub, документы</div>
+      <ul class="pp-links">${p.links.map(([t,u],i)=>`<li><a class="link" href="${esc(/^https?:\/\//i.test(u)?u:"https://"+u)}" target="_blank" rel="noopener">${esc(t)} ↗</a><span class="meta">${esc(u)}</span><button class="btn sm icon ghost" data-rmlink="${i}" data-id="${e.id}" aria-label="Удалить ссылку ${esc(t)}">✕</button></li>`).join('')}</ul>
+      <form class="pp-add" data-addlink="${e.id}"><label class="sr" for="lt-${e.id}">Название</label><input id="lt-${e.id}" placeholder="Название"><label class="sr" for="lu-${e.id}">Ссылка</label><input id="lu-${e.id}" placeholder="github.com/…"><button class="btn sm">Добавить</button></form></div>
+  </section>`;
+}
+
+/* ===================== Состояние ===================== */
+const LS = 'astrascout.live.1';
+const saved = JSON.parse(localStorage.getItem(LS) || '{}');
+const S = Object.assign({
+  theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light', device:'desk', data:'ok', section:'all',
+  geo:'ru', q:'', team:null, formats:[], dirs:[], openOnly:false, prizes:[], quick:null, sort:'interest', view:'catalog', more:false,
+  fav:DEFAULT_FAV, personal:DEFAULT_PERSONAL, part:DEFAULT_PART, follow:{}, interests:INTERESTS.slice(),
+  notif:{news:true, digest:'day', remind:['3d','1d'], changes:true, only:false}, calScope:'all', calMonth:clock.getUTCFullYear()+'-'+clock.getUTCMonth(),weights:{...defaults},preferred:['МГУ','НИУ ВШЭ','Сбер и Phystech.Genesis']
+}, saved, {weights:{...defaults,...saved.weights},data:'ok', sheet:false, open:null});
+delete S.weights.target;
+function save(){ const {data, open, sheet, ...rest} = S; localStorage.setItem(LS, JSON.stringify(rest)); }
+
+/* ===================== Даты ===================== */
+const MON = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MON_S = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+function msk(iso){ const d = new Date(Date.parse(iso) + 3*3600e3); return {y:d.getUTCFullYear(), m:d.getUTCMonth(), d:d.getUTCDate(), h:d.getUTCHours(), min:d.getUTCMinutes()}; }
+const pad = n => String(n).padStart(2,'0');
+function fdate(iso, time, short){ if(!iso)return "Срок уточняется"; const t = msk(iso); const s = t.d + ' ' + (short?MON_S:MON)[t.m]; return time ? s + ', ' + pad(t.h)+':'+pad(t.min)+' МСК' : s; }
+function dayIndex(iso){ const t = msk(iso); return Date.UTC(t.y,t.m,t.d)/864e5; }
+const TODAY = dayIndex(new Date().toISOString());
+function plural(n, a, b, c){ n = Math.abs(n); const m10 = n%10, m100 = n%100; return m10===1&&m100!==11 ? a : (m10>=2&&m10<=4&&(m100<10||m100>=20)) ? b : c; }
+function rel(ev){
+  if(!ev.reg.until)return {text:'',days:Infinity,cls:''};const r = ev.reg, dd = dayIndex(r.until) - TODAY;
+  if (r.state === 'closed' || Date.parse(r.until) < NOW) { const ago = -dd; return {text:'закрыта ' + ago + ' ' + plural(ago,'день','дня','дней') + ' назад', cls:'mute', days:dd}; }
+  if (r.time) { const h = Math.round((Date.parse(r.until) - NOW)/36e5); if (h < 72) { const D = Math.floor(h/24), H = h%24; return {text:'через ' + (D? D+' '+plural(D,'день','дня','дней')+' ':'') + H + ' ч', cls:'hot', days:dd}; } }
+  if (dd === 0) return {text:'сегодня', cls:'hot', days:0};
+  if (dd === 1) return {text:'завтра', cls:'hot', days:1};
+  return {text:'через ' + dd + ' ' + plural(dd,'день','дня','дней'), cls: dd<=3?'hot':'', days:dd};
+}
+function teamText(t){if(!t[0])return 'Не указан'; return t[0]===1&&t[1]===1 ? 'Индивидуально' : t[0]===t[1] ? t[0]+' человека' : t[0]+'–'+t[1]+' человек'; }
+function placeText(e){if(e.final)return 'Финал — '+esc(e.final);if(e.format==='hybrid')return 'Гибрид'+(e.city?', '+e.city:'');if(e.format==='unknown')return e.city||'Уточняется';if(!e.city&&e.format==='hybrid')return 'Гибрид'; return e.format==='online' ? 'Онлайн' : e.format==='hybrid' ? 'Гибрид, финал — ' + (e.city==='Санкт-Петербург'?'Петербург':e.city) : 'Очно, ' + e.city; }
+
+/* ===================== Фильтрация ===================== */
+function baseList(){ let l = EVENTS.filter(e=>e.listed||S.view==='fav'); if(S.view==='fav')return l.filter(e=>S.fav[e.id]);return l.filter(e=>international(e)===(S.geo==='world')); }
+function filtered(){
+  let list = baseList();
+  if (S.section !== 'all') list = list.filter(e => sectionOf(e) === S.section);
+  const q = S.q.trim().toLowerCase();
+  if (q) list = list.filter(e => (e.title+' '+e.org+' '+e.type+' '+e.dirs.join(' ')).toLowerCase().includes(q));
+  if (S.team && S.section!=='olymp') list = list.filter(e => S.team >= e.team[0] && S.team <= e.team[1]);
+  if (S.formats.length) list = list.filter(e => S.formats.includes(e.format));
+  if (S.dirs.length) list = list.filter(e => e.dirs.some(d => S.dirs.includes(d)));
+  if (S.prizes.length) list = list.filter(e => S.prizes.includes(e.prize.kind));
+  if (S.openOnly) list = list.filter(e => e.reg.state === 'open');
+  if (S.quick === 'new') list = list.filter(e => e.isNew);
+  if (S.quick === 'moved') list = list.filter(e => e.change);
+  if (S.quick === 'hot') list = list.filter(e => e.reg.state==='open' && rel(e).days <= 3);
+  if (S.quick === 'mine') list = list.filter(e => S.personal[e.id]);
+  const closedLast = (a,b) => (a.reg.state==='closed') - (b.reg.state==='closed');
+  const by = {
+    deadline:(a,b) => closedLast(a,b) || (Date.parse(a.reg.until)||Infinity) - (Date.parse(b.reg.until)||Infinity),
+    added:(a,b) => Date.parse(b.added) - Date.parse(a.added),
+    interest:(a,b) => closedLast(a,b) || Number(!!a.restriction)-Number(!!b.restriction) || Number(outsideMoscow(a))-Number(outsideMoscow(b)) || score(b) - score(a) || (Date.parse(a.reg.until)||Infinity) - (Date.parse(b.reg.until)||Infinity),
+    prize:(a,b) => b.prize.rub - a.prize.rub
+  };
+  return list.sort(by[S.sort]);
+}
+const score=priority;
+
+
+
+/* ===================== Фрагменты ===================== */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stepName = k => (STEPS.concat(ALT_STEPS).find(s => s[0]===k)||[])[1];
+const PAT = {hack:'p-hack', case:'p-case', olymp:'p-olymp', all:'p-all'};
+function markHtml(e){ return e.mark ? `<span class="mark" aria-hidden="true">${e.mark}</span>` : `<span class="mark none" aria-hidden="true">${esc(e.org[0])}</span>`; }
+function signals(e, showPersonal=true){
+  const b = [];
+  if (e.publisherOnly) b.push('<span class="bd mute">Организатор уточняется</span>');
+  if (e.restriction) b.push(`<span class="bd warn">${esc(e.restriction)}</span>`);
+  if (e.isNew) b.push(`<span class="bd new">Новое</span>`);
+  const p = S.personal[e.id];
+  if (p && showPersonal) b.push(`<span class="bd me">Мы: ${stepName(p).toLowerCase()}</span>`);
+  if (e.change) b.push(`<span class="bd warn">Срок перенесён: ${e.change.from.replace(' марта','')} → ${e.change.to}</span>`);
+  if (e.access === 'check') b.push(`<span class="bd warn">Допуск из РФ уточняется</span>`);
+  if (e.mandatoryFinal) b.push(`<span class="bd">Очный финал</span>`);
+  if (e.stale) b.push(`<span class="bd mute">Не удалось обновить</span>`);
+  if (e.manual) b.push(`<span class="bd mute">Добавлено вручную</span>`);
+  return b.length ? `<div class="badges">${b.join('')}</div>` : '';
+}
+function favBtn(e){ const on = !!S.fav[e.id]; return `<button class="fav" data-fav="${e.id}" aria-pressed="${on}" aria-label="${on?'Убрать из избранного':'В избранное'}: ${esc(e.title)}">${on?'★':'☆'}</button>`; }
+const fits = e => S.team && S.section!=='olymp' && S.team>=e.team[0] && S.team<=e.team[1];
+function teamDd(e){ return `${teamText(e.team)}${fits(e)?` <span class="fit">· ✓ для ${S.team}</span>`:''}`; }
+function teamShort(e){if(!e.team[0])return "Команда уточняется"; return e.team[0]===1&&e.team[1]===1 ? 'один' : (e.team[0]===e.team[1]? e.team[0] : e.team[0]+'–'+e.team[1]) + ' чел.'; }
+function coverHtml(e, cls='', withRow=true){
+  const r = rel(e), closed = e.reg.state==='closed', sec = sectionOf(e);
+  const pill = !e.deadline?'<span class="pill">Срок уточняется</span>':`<span class="pill ${closed?'closed':r.cls==='hot'?'hot':''}"><small>${closed?'Регистрация закрыта':'Регистрация до'}</small>${fdate(e.reg.until,e.reg.time,true)}${closed?'':' · '+r.text}</span>`;
+  const style = e.cover ? `--cv:var(--${e.cover});--cvi:var(--${e.cover}i)` : '';
+  return `<div class="cover ${PAT[sec]} ${e.cover?'':'nocover'} ${cls}" style="${style}">
+    ${withRow?`<div class="row">${pill}${favBtn(e)}</div>`:'<div></div>'}
+    <div class="row bottom"><span class="kind">${e.type}</span><span class="mono" aria-hidden="true">${e.cover?(e.mark||''):'без обложки'}</span></div></div>`;
+}
+function card(e){
+  const r = rel(e), closed = e.reg.state==='closed';
+  const mdl = !e.deadline?'<span class="m-dl">Срок уточняется</span>':closed ? `<span class="m-dl closed">Регистрация закрыта ${fdate(e.reg.until,false,true)}</span>` : `<span class="m-dl ${r.cls==='hot'?'hot':''}">До ${fdate(e.reg.until,e.reg.time,true)} · ${r.text.replace(/ /g,'\u00a0')}</span>`;
+  return `<article class="card ${closed?'closed':''}" data-id="${e.id}">
+    ${coverHtml(e)}
+    <div class="body">
+      <div class="org">${markHtml(e)}<span class="t">${esc(e.org)}<span class="m-only"> · ${e.type}</span></span><span class="m-only">${favBtn(e)}</span></div>
+      <h3 class="title"><button class="open" data-open="${e.id}">${esc(e.title)}</button></h3>
+      <div class="m-only">${mdl}</div>
+      <div class="m-only m-facts">${placeText(e).replace(', финал — ',' · финал ')} · ${teamShort(e)}${fits(e)?' ✓':''} · ${e.prize.kind==='unknown'?'Призы уточняются':e.prize.text}</div>
+      ${e.change?`<div class="meta chg">Было до ${e.change.from}, продлили до ${e.change.to}</div>`:''}
+      <dl class="facts">
+        <dt>Формат</dt><dd>${placeText(e)}</dd>
+        <dt>Команда</dt><dd>${teamDd(e)}</dd>
+        <dt>Призы</dt><dd class="${e.prize.kind==='money'?'':'mute'}">${e.prize.text}</dd>
+        <dt>${e.extra[0]}</dt><dd>${e.extra[1]}</dd>
+      </dl>
+      ${S.sort==="interest"?explain(e):""}
+      ${signals(e,false)}
+      ${!S.personal[e.id]?`<button type="button" class="quickstage" data-step="playing" data-id="${e.id}"><span aria-hidden="true">＋</span>Отметить участие</button>`:
+      `<label class="quickstage tracked"><span aria-hidden="true">✓</span>${stepName(S.personal[e.id])}
+        <select data-quickstage="${e.id}" aria-label="Статус участия — ${esc(e.title)}">
+          <option value="">Снять отметку</option>
+          ${STEPS.concat(ALT_STEPS).map(([v,n])=>`<option value="${v}" ${S.personal[e.id]===v?'selected':''}>${n}</option>`).join('')}
+        </select>
+      </label>`}
+    </div>
+  </article>`;
+}
+
+/* ===================== Каталог ===================== */
+function nearest(list){ const o = list.filter(e=>e.reg.state==='open').sort((a,b)=>Date.parse(a.reg.until)-Date.parse(b.reg.until))[0]; return o ? 'ближайший дедлайн '+fdate(o.reg.until,false,true) : list.length?'срок уточняется':'нет событий'; }
+function app(){
+  const A = document.getElementById('app');
+  const sec = SECTIONS.find(s=>s.k===S.section);
+  const pool = baseList().filter(e => S.section==='all' || sectionOf(e)===S.section);
+  const hot = pool.filter(e => e.reg.state==='open' && rel(e).days<=3).sort((a,b)=>Date.parse(a.reg.until)-Date.parse(b.reg.until));
+  const news = pool.filter(e=>e.isNew), moved = pool.filter(e=>e.change), mine = pool.filter(e=>S.personal[e.id]);
+  const short = e => e.title.length>30 ? e.title.slice(0,28)+'…' : e.title;
+  const tile = (key, small, big, span, mn, ml, cls='') => `<button class="tile ${cls}" data-quick="${key}" aria-pressed="${S.quick===key}" aria-label="${small}: ${big}"><small>${small}</small><b>${big}</b><span>${esc(span)}</span><em class="mn" aria-hidden="true">${mn}</em><i class="ml" aria-hidden="true">${ml}</i></button>`;
+  const list = S.data==='empty' ? [] : filtered();
+  const secList = k => baseList().filter(e => k==='all' || sectionOf(e)===k);
+  const nFilters = (S.team&&S.section!=='olymp'?1:0)+S.formats.length+(S.openOnly?1:0)+S.dirs.length+S.prizes.length;
+
+  A.innerHTML = `
+  <header class="top">
+    <div class="logo"><i aria-hidden="true"></i>AstraScout</div>
+    <nav class="nav" aria-label="Разделы">
+      ${[['catalog','Каталог'],['fav','Избранное'],['mine','Мои участия'],['cal','Календарь'],['arch','Архив'],['src','Источники'],['set','Настройки']].map(([k,l])=>`<button data-nav="${k}" ${S.view===k?'aria-current="page"':''}>${l}</button>`).join('')}
+    </nav>
+<div class="right"><button class="btn sm" data-nav="set">Приоритеты</button></div>
+  </header>
+  <main class="wrap">
+  ${(S.view==="catalog"||S.view==="fav") ? `
+    <div class="hello">
+      <div><h1><span class="d-only">${S.view==='fav' ? 'Избранное' : sec.h1}</span><span class="m-only">${S.view==='fav'?'Избранное':S.section==='all'?'Каталог':sec.name}</span></h1>
+<p>${S.view==='fav'?'Сохранённые события':S.geo==='world'?'Международные соревнования. Проверьте ограничения по стране и условия получения призов.':sec.sub}</p></div>
+<div class="fresh"><span>${local?"Снимок":"Проверено"} ${checked(latest)} МСК</span><button data-sources>Источники · ${SOURCES.filter(s=>!s.error).length}/${SOURCES.length}</button></div>
+
+    </div>
+    ${S.view==='catalog'?geoTabs():''}
+    <nav class="sections"  aria-label="Тип соревнований">
+      ${SECTIONS.map(s=>{ const l = secList(s.k); return `<button data-section="${s.k}" ${S.section===s.k?'aria-current="page"':''}><span class="sic ${PAT[s.k]}" aria-hidden="true"></span><span><b><span class="d-only">${s.name}</span><span class="m-only">${s.short}</span><em class="m-only">${l.length}</em></b><small>${l.length} ${plural(l.length,'событие','события','событий')} · ${nearest(l)}</small></span></button>`; }).join('')}
+    </nav>
+    ${S.data==='error'?`<div class="banner" role="alert"><div><b>Сегодняшнее обновление не прошло.</b> Показываем данные с последней удачной проверки 9 марта, 06:40 МСК. Ручные правки сохранены.</div><button class="btn sm" data-toast="Демо: повторная проверка источников">Повторить</button></div>`:''}
+    ${S.view==='catalog' && S.data!=='empty' ? `<div class="today" role="group" aria-label="Сводка на сегодня">
+      ${tile('hot','Горит · до 3 дней', hot.length+' '+plural(hot.length,'дедлайн','дедлайна','дедлайнов'), hot.map(e=>short(e)+' — '+rel(e).text).join(', ')||'Спокойно', hot.length, 'горит', hot.length?'hot':'')}
+      ${tile('new','Добавлено за сутки', news.length+' '+plural(news.length,'новое','новых','новых'), news.slice().sort((a,b)=>score(b)-score(a)).slice(0,2).map(short).join(', ')+(news.length>2?' и ещё '+(news.length-2):'')||'Ничего нового', news.length, 'новых')}
+      ${tile('mine','Обсуждаем и участвуем', mine.length+' '+plural(mine.length,'событие','события','событий'), mine.map(e=>e.title+' — '+stepName(S.personal[e.id]).toLowerCase()).join(', ')||'Пока нет', mine.length, 'наши')}
+    </div>`:''}
+    ${S.data==='empty' ? '' : filtersHtml(nFilters)}
+    <div id="results">${results(list)}</div>
+  ` : VIEWS[S.view]()}
+  </main>
+  <nav class="tabbar" aria-label="Разделы">
+    ${[['catalog',IC.grid,'Каталог'],['fav',IC.star,'Избранное'],['mine',IC.flag,'Участия'],['cal',IC.cal,'Календарь'],['more',IC.dots,'Ещё']].map(([k,i,l])=>`<button data-nav="${k}" ${S.view===k||(k==='more'&&isMore(S.view))?'aria-current="page"':''}><span class="ic">${i}</span>${l}</button>`).join('')}
+  </nav>`;
+}
+function teamHtml(){ return `<div class="team" role="group" aria-label="Размер команды">${[null,1,2,3,4,5,6].map(n=>`<button data-team="${n??''}" aria-pressed="${S.team===n}" aria-label="${n?'Команда из '+n:'Любой размер команды'}">${n??'Все'}</button>`).join('')}</div>`; }
+function formatHtml(){ return ['online','hybrid','offline'].map(f=>`<button class="chip" data-format="${f}" aria-pressed="${S.formats.includes(f)}">${FORMAT[f]}</button>`).join(''); }
+function sortHtml(id){ return `<label class="sr" for="${id}">Сортировка</label><span class="sortwrap"><select id="${id}" class="sortsel" data-sort>${[['deadline','По дедлайну'],['added','Сначала новые'],['interest','Для меня'],['prize','По призам']].map(([k,l])=>`<option value="${k}" ${S.sort===k?'selected':''}>${l}</option>`).join('')}</select></span>`; }
+function dirsOf(){ return [...new Set(baseList().filter(e=>S.section==='all'||sectionOf(e)===S.section).flatMap(e=>e.dirs))]; }
+function dirsHtml(){ return dirsOf().map(d=>`<button class="chip" data-dir="${d}" aria-pressed="${S.dirs.includes(d)}">${d}${S.interests.includes(d)?' · интерес':''}</button>`).join(''); }
+function prizeHtml(){ return [['money','Денежные'],['none','Без денежных'],['unknown','Не указаны']].map(([k,l])=>`<button class="chip" data-prize="${k}" aria-pressed="${S.prizes.includes(k)}">${l}</button>`).join(''); }
+function filtersHtml(n){
+  const nMore = S.prizes.length+S.dirs.length;
+  return `<div class="filters" role="search">
+    <div class="search">${IC.search}<label class="sr" for="q">Поиск</label><input id="q" type="search" placeholder="Название, организатор, направление" value="${esc(S.q)}"></div>
+    ${S.section==='olymp'?'':`<div class="fgroup d-only"><span class="lbl">Нас</span>${teamHtml()}</div>`}
+    <div class="fgroup d-only" role="group" aria-label="Формат">${formatHtml()}</div>
+    <button class="chip d-only" data-openonly aria-pressed="${S.openOnly}">С известным сроком</button>
+    <button class="btn sm m-only fbtn" data-sheet>${IC.filter} Фильтры${n?' · '+n:''}</button>
+    ${sortHtml('sort')}
+    <button class="more d-only" data-more aria-expanded="${S.more}">Ещё фильтры${nMore?' · '+nMore:''}</button>
+  </div>
+  <div class="morebox d-only ${S.more?'show':''}">
+    <div class="fgroup" role="group" aria-label="Направления"><span class="lbl">Направления</span>${dirsHtml()}</div>
+    <div class="fgroup" role="group" aria-label="Призы"><span class="lbl">Призы</span>${prizeHtml()}</div>
+  </div>
+  ${activeChips()}`;
+}
+function sheetHtml(){
+  const n = filtered().length;
+  return `<div class="grab" aria-hidden="true"></div>
+  <header><h3>Фильтры</h3><button class="btn sm icon ghost" data-sheetclose aria-label="Закрыть">${IC.close}</button></header>
+  <div class="sc">
+    ${S.section==='olymp'?'':`<div class="blk"><p>Сколько нас</p>${teamHtml()}</div>`}
+    <div class="blk"><p>Формат</p><div class="fgroup">${formatHtml()}</div></div>
+    <div class="blk"><p>Регистрация</p><button class="chip" data-openonly aria-pressed="${S.openOnly}">Только открытая</button></div>
+    <div class="blk"><p>Направления</p><div class="fgroup">${dirsHtml()}</div></div>
+    <div class="blk" style="border:0"><p>Призы</p><div class="fgroup">${prizeHtml()}</div></div>
+  </div>
+  <footer><button class="btn primary" data-sheetclose>Показать ${n} ${plural(n,'событие','события','событий')}</button></footer>`;
+}
+
+function activeList(){
+  const a = [];
+  if (S.q) a.push(['q', '«'+S.q+'»']);
+  if (S.team && S.section!=='olymp') a.push(['team', 'Команда из '+S.team]);
+  S.formats.forEach(f => a.push(['format:'+f, FORMAT[f]]));
+  if (S.openOnly) a.push(['openOnly','С известным сроком']);
+  S.dirs.forEach(d => a.push(['dir:'+d, d]));
+  S.prizes.forEach(p => a.push(['prize:'+p, {money:'Денежные призы',none:'Без денежных призов',unknown:'Призы не указаны'}[p]]));
+  if (S.quick) a.push(['quick', {new:'Только новые',hot:'Горящие сроки',moved:'Перенесённые сроки',mine:'Мои участия'}[S.quick]]);
+  return a;
+}
+function activeChips(){
+  const a = activeList(), n = S.data==='empty'?0:filtered().length;
+  return `<div class="active" aria-live="polite"><span class="count">${n} ${plural(n,'событие','события','событий')}</span>
+    ${a.map(([k,l])=>`<button class="x" data-unset="${esc(k)}" aria-label="Убрать фильтр: ${esc(l)}">${esc(l)}<span aria-hidden="true">✕</span></button>`).join('')}
+    ${a.length>1?'<button class="clear" data-clear>Сбросить все</button>':''}</div>`;
+}
+function results(list){
+  if (S.data==='loading') return `<div class="grid">${Array.from({length:6},()=>`<div class="skel" aria-hidden="true"><i></i><i style="height:14px;width:40%"></i><i style="height:24px;width:80%"></i><i style="height:60px"></i></div>`).join('')}</div><p class="sr" role="status">Загружаем каталог…</p>`;
+  if (S.data==='empty') return `<div class="state"><h3>Каталог пока пуст</h3><p>Первый сбор с площадок ещё не прошёл. Можно запустить его вручную или добавить мероприятие по ссылке.</p><div class="row"><button class="btn primary" data-add>Добавить по ссылке</button><button class="btn" data-toast="Демо: запуск сбора">Запустить сбор</button></div></div>`;
+  if (!list.length) {
+    const a = activeList(), last = a[a.length-1];
+    if (S.view==='fav' && !a.length) return `<div class="state"><h3>В избранном пусто</h3><p>Нажмите ☆ на карточке, чтобы сохранить событие.</p></div>`;
+    return `<div class="state"><h3>По этим фильтрам ничего нет</h3><p>В разделе есть события, но фильтры их скрывают. Уберите один из фильтров.</p><div class="row">${last?`<button class="btn" data-unset="${esc(last[0])}">Убрать «${esc(last[1])}»</button>`:''}<button class="btn ghost" data-clear>Сбросить все</button></div></div>`;
+  }
+  return `<div class="grid">${list.map(card).join('')}</div>`;
+}
+
+/* ===================== Страница события ===================== */
+let lastFocus = null;
+function openEvent(id, focusSel){
+  const e = EVENTS.find(x=>x.id===id); if(!e) return;
+  if (!S.open) lastFocus = document.activeElement;
+  S.open = id;
+  const P = document.getElementById('panel');
+  const keep = P.dataset.id===id ? P.scrollTop : 0;
+  P.dataset.id = id; P.classList.toggle('dark', S.theme==='dark');
+  const r = rel(e), closed = e.reg.state==='closed', p = S.personal[e.id], olymp = sectionOf(e)==='olymp';
+  const sub = e.stages.find(s=>s.k==='submit');
+  const regBtn = p&&p!=='discuss' ? '' : `<button class="btn" data-step="registered" data-id="${e.id}">Мы зарегистрировались</button>`;
+const primary=`<a class="btn primary" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${e.sourceOnly?'Открыть анонс':'К организатору'} ↗</a>${closed?'':regBtn}`;
+
+
+  P.innerHTML = `
+    <div class="p-head"><button class="back" data-close>${IC.back}${({catalog:'Каталог',fav:'Избранное',mine:'Участия',cal:'Календарь',arch:'Архив'})[S.view]||'Назад'}</button><span class="sp"></span>
+      <button class="btn sm ghost d-only" data-copy="${e.id}">Ссылка для команды</button>
+      <button class="btn sm icon ghost m-only" data-copy="${e.id}" aria-label="Ссылка для команды">${IC.share}</button>${favBtn(e)}</div>
+    ${coverHtml(e,'p-cover',false)}
+    <div class="p-body">
+      <div class="p-kind">${markHtml(e)}<span>${esc(e.org)}</span></div>
+      <h2 class="p-title" id="pTitle">${esc(e.title)}</h2>
+      ${explain(e)}${signals(e)}
+      <div class="p-status ${r.cls==='hot'?'hot':''}" id="pAction">
+<div class="meta">${closed?'Вне текущей подборки':e.owner==='ZeroHub'?'Заявка · уточните часовой пояс':'Регистрация'}</div>
+<div class="big">${e.deadline?fdate(e.reg.until,e.reg.time):'Срок уточняется'}</div>
+<div class="p-note">${esc(e.note)}</div>
+
+
+        ${e.change?`<div class="change"><div class="h">! Срок продлили</div>Было <del>${e.change.from}</del>, стало <b>${e.change.to}</b>. Проверено ${e.change.checked}, источник — ${e.change.src}.<br>${e.change.conflict}<br><span class="meta">${e.change.reminder}</span></div>`:''}
+        <div class="p-act d-only">${primary}</div>
+        ${closed?'':'<div class="p-note d-only">Переход на сайт не отмечает регистрацию — статус ставите вы.</div>'}
+      </div>
+      <section class="p-sec"><h3>Наш статус <small>видите только вы</small></h3>
+        <div class="steps" role="group" aria-label="Личный статус">${STEPS.map(([k,l])=>`<button data-step="${k}" data-id="${e.id}" aria-pressed="${p===k}">${l}</button>`).join('')}${ALT_STEPS.map(([k,l])=>`<button class="alt" data-step="${k}" data-id="${e.id}" aria-pressed="${p===k}">${l}</button>`).join('')}${p?`<button class="alt" data-step="" data-id="${e.id}">Снять статус</button>`:''}</div></section>
+      ${p ? partSection(e) : ''}
+      <section class="p-sec"><h3>Сроки и этапы ${sub?`<small>${sub.label.toLowerCase()} — ${fdate(sub.d,sub.time)}</small>`:''}</h3>
+        <ol class="stages">${e.stages.map(s=>`<li class="k-${s.k} ${Date.parse(s.d)<NOW?'past':''}"><b>${fdate(s.d,s.time)}</b><span>${s.label}${s.note?' — '+s.note:''}${!s.time&&s.k==='reg'?' · время не указано':''}</span></li>`).join('')}</ol>
+        <button class="btn sm" ${e.stages.length?"":"disabled"} data-ics="${e.id}">${IC.cal} Добавить в календарь</button> <span class="meta">.ics для Apple и Google</span></section>
+      <section class="p-sec"><h3>${olymp?'Кто может участвовать':'Подходит ли команда'}</h3><dl class="kv">
+        <dt>${olymp?'Формат участия':'Размер команды'}</dt><dd><b>${teamText(e.team)}</b>${S.team&&!olymp&&e.team[0]?(S.team>=e.team[0]&&S.team<=e.team[1]?` <span class="fit">· ✓ подходит для ${S.team}</span>`:` <span class="fit">· ✕ не подходит для ${S.team}</span>`):''}</dd>
+        <dt>Формат и финал</dt><dd>${e.finalNote}</dd>
+        ${e.elig.map(([k,v])=>`<dt>${k}</dt><dd>${k==='География'&&e.access==='check'?`<span class="bd warn">Уточняется</span> ${v} <a class="link" href="#" data-demo-link>Правила ↗</a>`:v}</dd>`).join('')}
+      </dl></section>
+      <section class="p-sec"><h3>Задача и треки</h3><p style="margin:0 0 10px">${e.desc}</p>
+        <div class="tags">${e.tracks.map(t=>`<span>Трек: ${t}</span>`).join('')}${e.skills.map(t=>`<span>${t}</span>`).join('')}</div></section>
+      <section class="p-sec"><h3>Призы и расходы</h3><dl class="kv">${e.prizes.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>
+<section class="p-sec"><h3>Источник</h3><a class="link" href="${esc(SOURCES.find(s=>s.name===e.owner).url)}" target="_blank" rel="noopener">${esc(e.owner)} ↗</a> · ${checked(e.checked)} МСК</section>
+
+
+
+
+    </div>
+    <div class="p-cta m-only">${primary}${closed?'':'<div class="line">Переход на сайт не отмечает регистрацию</div>'}</div>`;
+  const D = document.getElementById('drawer'); D.classList.add('show'); D.setAttribute('aria-hidden','false');
+  const tgt = focusSel ? P.querySelector(focusSel) : null;
+  if (tgt) tgt.scrollIntoView({block:'start'}); else P.scrollTop = keep;
+  if (!P.contains(document.activeElement)) P.focus({preventScroll:true});
+  history.replaceState(null,'','#event='+id);
+}
+function closeEvent(){
+  const D = document.getElementById('drawer'); D.classList.remove('show'); D.setAttribute('aria-hidden','true');
+  const id = S.open; S.open = null; document.getElementById('panel').dataset.id = '';
+  history.replaceState(null,'',location.pathname);
+  (document.querySelector(`#app [data-open="${id}"]`) || lastFocus)?.focus?.({preventScroll:true});
+}
+function openSheet(){ S.sheet = true; lastFocus = document.activeElement; renderSheet(); document.getElementById('sheet').focus(); }
+function closeSheet(){ S.sheet = false; renderSheet(); document.querySelector('#app [data-sheet]')?.focus(); }
+function renderSheet(){
+  const W = document.getElementById('sheetwrap'), SH = document.getElementById('sheet');
+  W.classList.toggle('show', S.sheet); W.setAttribute('aria-hidden', !S.sheet);
+  SH.classList.toggle('dark', S.theme==='dark');
+  if (S.sheet) { const ae = document.activeElement, key = ae && SH.contains(ae) ? [...ae.attributes].filter(a=>a.name.startsWith('data-')).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join('') : '';
+    SH.innerHTML = sheetHtml(); if (key) SH.querySelector(key)?.focus(); }
+}
+
+/* ===================== Рендер ===================== */
+function render(){
+  const A = document.getElementById('app');
+  A.classList.toggle('dark', S.theme==='dark');
+  document.getElementById('addDlg').classList.toggle('dark', S.theme==='dark');
+  document.getElementById('screen').style.colorScheme = S.theme;
+  const phone = S.device==='phone' && innerWidth>500;
+  document.getElementById('device').className = 'device ' + (phone ? 'phone':'desk');
+  const sb = document.getElementById('statusbar'); sb.style.background = S.theme==='dark'?'#141113':'#ffffff'; sb.style.color = S.theme==='dark'?'#f7eff3':'#1f1b1d';
+  document.getElementById('homebar').style.background = S.theme==='dark'?'#f7eff3':'#1f1b1d';
+  document.querySelectorAll('#segT button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.t===S.theme));
+  document.querySelectorAll('#segD button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.d===S.device));
+  document.getElementById('dataState').value = S.data;
+  const ae = document.activeElement, id = ae?.id, sel = ae?.selectionStart;
+  const key = ae && ae.closest && ae.closest('#app') ? [...ae.attributes].filter(a=>a.name.startsWith('data-')).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join('') : '';
+  app();
+  if (id && document.getElementById(id)?.closest('#app')) { const el = document.getElementById(id); el.focus(); if (sel!=null && el.setSelectionRange) el.setSelectionRange(sel,sel); }
+  else if (key) document.querySelector('#app '+ae.tagName.toLowerCase()+key)?.focus();
+  if (S.open) openEvent(S.open);
+  renderSheet();
+  save();
+}
+const toastEl = document.getElementById('toast'); let tt;
+function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>toastEl.classList.remove('show'), 3200); }
+const toggle = (arr, v) => arr.includes(v) ? arr.filter(x=>x!==v) : arr.concat(v);
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button,a,[data-close],[data-sheetclose]'); if (!t) return;
+  const d = t.dataset;
+  if (t.id==='ptoggle') { const p=document.getElementById('proto'); p.classList.toggle('open'); t.setAttribute('aria-expanded', p.classList.contains('open')); return; }
+  if (d.t) { S.theme = d.t; return render(); }
+  if (d.d) { S.device = d.d; return render(); }
+  if ('close' in d) { ev.preventDefault(); return closeEvent(); }
+  if ('sheetclose' in d) return closeSheet();
+  if ('sheet' in d) return openSheet();
+  if (d.open) return openEvent(d.open);
+  if(d.geo&&d.geo!==S.geo){
+   Object.assign(S,{geo:d.geo,section:'all',quick:null,dirs:[],q:'',formats:[],prizes:[],team:null,openOnly:false});
+   return render();
+  }
+  if (d.section) { S.section = d.section; S.dirs = []; return render(); }
+  if (d.fav) { S.fav = {...S.fav, [d.fav]: !S.fav[d.fav]}; const e = EVENTS.find(x=>x.id===d.fav); toast(S.fav[d.fav] ? '«'+e.title+'» в избранном' : 'Убрано из избранного'); return render(); }
+  if ('team' in d) { S.team = d.team ? +d.team : null; return render(); }
+  if (d.format) { S.formats = toggle(S.formats, d.format); return render(); }
+  if (d.dir) { S.dirs = toggle(S.dirs, d.dir); return render(); }
+  if (d.prize) { S.prizes = toggle(S.prizes, d.prize); return render(); }
+  if ('openonly' in d) { S.openOnly = !S.openOnly; return render(); }
+  if ('more' in d) { S.more = !S.more; return render(); }
+  if(d.archive){S.archiveFilter=S.archiveFilter===d.archive?null:d.archive;return render()}
+  if (d.quick) { S.quick = S.quick===d.quick ? null : d.quick; return render(); }
+  if (d.unset) { const [k,v] = d.unset.split(':');
+    if (k==='q') S.q=''; else if (k==='team') S.team=null; else if (k==='openOnly') S.openOnly=false; else if (k==='quick') S.quick=null;
+    else if (k==='format') S.formats=S.formats.filter(x=>x!==v); else if (k==='dir') S.dirs=S.dirs.filter(x=>x!==v);
+    else if (k==='prize') S.prizes=S.prizes.filter(x=>x!==v);
+    render(); document.querySelector('#app .active button, #q')?.focus(); return; }
+  if ('clear' in d) { Object.assign(S,{q:'',team:null,formats:[],dirs:[],prizes:[],openOnly:false,quick:null}); return render(); }
+  if (d.nav) { if(S.view==='set'&&d.nav==='catalog')S.sort='interest'; if (S.open) closeEvent(); S.view = d.nav; if (d.nav==='catalog'||d.nav==='fav') S.quick=null; render(); document.getElementById('screen').scrollTop = 0; scrollTo(0,0); return; }
+  if (d.scope) { S.calScope = d.scope; return render(); }
+  if(d.month)return changeMonth(d.month); if(d.day){ S.calDay=+d.day; render(); const panel=document.querySelector('.schedule');if(panel&&panel.clientWidth<660&&document.querySelector('.planner').clientWidth===panel.offsetWidth)panel.scrollIntoView({block:'nearest'}); return; }
+  if ('icsall' in d) return icsMany();
+  if (d.sw) { const [g,k] = d.sw.split(':'); if (g==='follow') { S.follow = {...S.follow, [k]: !S.follow[k]}; toast(S.follow[k]?'Сообщим, когда откроется новый сезон':'Больше не следим'); } else { const m={news:'news',changes:'changes',only:'only'}[k]; S.notif = {...S.notif, [m]: !S.notif[m]}; } return render(); }
+  if('refresh' in d)return updateFeed(t);
+  if(d.org){S.preferred=toggle(S.preferred,d.org);return render()}
+  if (d.interest) { S.interests = toggle(S.interests, d.interest); return render(); }
+  if (d.digest) { S.notif = {...S.notif, digest:d.digest}; return render(); }
+  if (d.remind) { S.notif = {...S.notif, remind: toggle(S.notif.remind, d.remind)}; return render(); }
+  if (d.rmmem && d.id) { const p = part(d.id); S.part = {...S.part, [d.id]: {...p, team:p.team.filter(n=>n!==d.rmmem)}}; return render(); }
+  if (d.rmlink!==undefined && d.id) { const p = part(d.id); S.part = {...S.part, [d.id]: {...p, links:p.links.filter((_,i)=>i!==+d.rmlink)}}; return render(); }
+  if ('sources' in d) { S.view='src'; return render(); }
+  if ('add' in d) { document.getElementById('addDlg').showModal(); return; }
+  if (d.dlg) { document.getElementById('addDlg').close(); if (d.dlg!=='cancel') toast(d.dlg==='ok'?'Демо: ссылка разобрана, карточка появится после проверки':'Демо: форма ручного добавления'); return; }
+  if (d.step!==undefined && d.id) { const np = {...S.personal}; if (d.step) np[d.id]=d.step; else delete np[d.id]; S.personal=np; toast(d.step?'Статус: '+stepName(d.step):'Статус снят'); return render(); }
+if(d.copy){navigator.clipboard.writeText(EVENTS.find(e=>e.id===d.copy).url).then(()=>toast('Ссылка скопирована'));return}
+  if ('demoLink' in d) { ev.preventDefault(); return toast('В прототипе это демо-ссылка, сайт организатора не откроется'); }
+  if (d.ics) return ics(d.ics);
+  if (d.toast) return toast(d.toast);
+});
+document.addEventListener('input', ev => { if (ev.target.id==='q') { S.q = ev.target.value; render(); }
+  if (ev.target.dataset.note) { const id = ev.target.dataset.note; S.part = {...S.part, [id]: {...part(id), notes: ev.target.value}}; save(); } });
+document.addEventListener('submit', ev => { const f = ev.target; ev.preventDefault();
+  if (f.dataset.addmem) { const id = f.dataset.addmem, v = f.querySelector('input').value.trim(); if (!v) return; const p = part(id); S.part = {...S.part, [id]: {...p, team:p.team.concat(v)}}; render(); document.getElementById('mem-'+id)?.focus(); }
+  if (f.dataset.addlink) { const id = f.dataset.addlink, [t,u] = [...f.querySelectorAll('input')].map(x=>x.value.trim()); if (!t && !u) return; const p = part(id); S.part = {...S.part, [id]: {...p, links:p.links.concat([[t||u, u||'—']])}}; render(); document.getElementById('lt-'+id)?.focus(); } });
+document.addEventListener('change', ev => {
+  if ('sort' in ev.target.dataset) { S.sort = ev.target.value; render(); }
+  if(ev.target.dataset.quickstage){
+    const id=ev.target.dataset.quickstage,stage=ev.target.value;
+    S.personal={...S.personal};
+    if(stage)S.personal[id]=stage;else delete S.personal[id];
+    toast(stage?'Мои участия · '+stepName(stage):'Отметка снята');
+    return render();
+  }
+  if (ev.target.dataset.move) { S.personal = {...S.personal, [ev.target.dataset.move]: ev.target.value}; toast('Этап: '+stepName(ev.target.value)); render(); }
+  if (ev.target.id==='dataState') { S.data = ev.target.value; render(); }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key==='Escape' && document.getElementById('addDlg').open) return;
+  if (ev.key==='Escape' && S.sheet) return closeSheet();
+  if (ev.key==='Escape' && S.open) return closeEvent();
+  const box = S.sheet ? '#sheet' : S.open ? '#panel' : null;
+  if (ev.key==='Tab' && box) {
+    const f = [...document.querySelectorAll(box+' button:not([disabled]),'+box+' a')].filter(x=>x.offsetParent); if (!f.length) return;
+    if (ev.shiftKey && document.activeElement===f[0]) { ev.preventDefault(); f[f.length-1].focus(); }
+    else if (!ev.shiftKey && document.activeElement===f[f.length-1]) { ev.preventDefault(); f[0].focus(); }
+  }
+});
+function ics(id){
+  const e = EVENTS.find(x=>x.id===id);
+  const z = iso => new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const day = iso => { const t = msk(iso); return t.y+pad(t.m+1)+pad(t.d); };
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AstraScout//prototype//RU'];
+  e.stages.forEach((s,i)=>{ lines.push('BEGIN:VEVENT','UID:'+e.id+'-'+i+'@astrascout.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z', s.time?'DTSTART:'+z(s.d):'DTSTART;VALUE=DATE:'+day(s.d), 'SUMMARY:'+e.title+' — '+s.label,'END:VEVENT'); });
+  lines.push('END:VCALENDAR');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'})); a.download = e.id+'.ics'; a.click();
+  toast('Скачан файл '+e.id+'.ics — '+e.stages.length+' '+plural(e.stages.length,'этап','этапа','этапов'));
+}
+addEventListener('resize', () => { const want = S.device==='phone' && innerWidth>500; if (document.getElementById('device').classList.contains('phone') !== want) render(); });
+
+if(!local)setInterval(async()=>{
+ if(S.open||S.sheet||document.hidden||document.activeElement?.matches('input,textarea,select'))return;
+ try{const updates=await (await fetch('/api/catalog',{cache:'no-store'})).json();
+ if(updates.sources.some(x=>!latest||x.checked>latest)||new Date().toISOString().slice(0,10)!==new Date(NOW).toISOString().slice(0,10))location.reload()}catch{}
+},300000);
+render();
+const h = new URLSearchParams(location.hash.slice(1));
+if (h.get('event')) openEvent(h.get('event'), h.get('to')==='action' ? '#pAction' : null);
+
+</script>
+</body>
+</html>

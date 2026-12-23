@@ -1,0 +1,49 @@
+name: AstraScout
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '27 3 * * *'
+  workflow_dispatch:
+concurrency:
+  group: astrascout
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/pip install beautifulsoup4==4.13.4
+          .venv/bin/python -m unittest discover -s app
+      - if: github.event_name != 'push'
+        run: |
+          .venv/bin/python app/build.py --refresh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git diff --cached --quiet || git commit -m "Обновление каталога" && git push origin HEAD:main
+      - run: .venv/bin/python app/build.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+          retention-days: 1
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,960 @@
+{
+  "events": [
+    {
+      "access": "domestic",
+      "added": "2026-12-24T02:03:01+03:00",
+      "checked": "2026-12-24T02:05:00+03:00",
+      "city": "",
+      "deadline": null,
+      "desc": "Разработать ИИ-агента для поиска событий по публикациям в соцсетях.",
+      "dirs": [
+        "Данные",
+        "Разработка"
+      ],
+      "eligibility": "Открытый трек для школьников и студентов СПО до 18 лет включительно. Отдельный трек для финалистов профиля ИИ НТО 2026/27.",
+      "final": "",
+      "format": "online",
+      "id": "e068cbd02fed3980b",
+      "listed": true,
+      "note": "Сезон с декабря по февраль. Проверьте доступность анкеты на сайте.",
+      "org": "Фонд «Вклад в будущее»",
+      "owner": "Академия ИИ · В ленте событий",
+      "prize": [
+        1000000,
+        "RUB"
+      ],
+      "reference": "2027-02-28",
+      "restriction": "Школа, СПО или финалисты НТО",
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        1,
+        2
+      ],
+      "time": null,
+      "title": "В ленте событий",
+      "type": "Хакатон",
+      "url": "https://ai-academy.ru/events/timeline/"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": "2027-01-05",
+      "desc": "Сделать приложение с ИИ-агентом, который планирует и выполняет полезную задачу под контролем пользователя. Стек и модель свободные.",
+      "dirs": [
+        "Данные"
+      ],
+      "eligibility": " Бесплатно, 2–5 человек. Заявка на английском или французском. Начинать разработку можно после общего старта. Нужны приложение, агент, трёхминутное видео, резюме проекта и описание применения ИИ. Ограничение для РФ. Страну команды определяет место проживания большинства участников. Для стран без своего отбора предусмотрен открытый раунд континента. Запрет для граждан РФ не указан. Сайт конкурса ↗ ",
+      "final": "",
+      "format": "online",
+      "id": "e0921f0d0791d841a",
+      "listed": true,
+      "note": "Заявка: 5 января 2027, 23:59 CET. Заявка с идеей. Сдача / финал: 7 февраля 2027, 23:59 CET. Мировой финал 24 апреля",
+      "org": "aicommunitydays.ai",
+      "owner": "ZeroHub",
+      "prize": null,
+      "prizeNote": "Три призовых места и специальные номинации. Денежный фонд не опубликован.",
+      "reference": "2027-01-05",
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        2,
+        5
+      ],
+      "time": null,
+      "title": "AICD Global Hackathon 2027 — App + Agent",
+      "type": "Хакатон",
+      "url": "https://aicommunitydays.ai/hackathon"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": "2027-01-20",
+      "desc": "За 48 часов построить рабочий прототип с ИИ или автоматизацией и продемонстрировать, как он решает реальную задачу.",
+      "dirs": [
+        "Другое"
+      ],
+      "eligibility": " Бесплатно, 18+. Чтобы претендовать на призы, нужен хотя бы один активный участник, проживающий в Австралии. Остальные могут получить обратную связь в Showcase. Запросы на подбор команды принимают до 17 января, 23:59 UTC. Ограничение для РФ. Нет отдельного запрета по паспорту РФ. Действуют санкционные ограничения. Для призового зачёта важен состав команды и проживание в Австралии. Сайт конкурса ↗ ",
+      "final": "",
+      "format": "online",
+      "id": "e0b959bac721d0152",
+      "listed": true,
+      "note": "Заявка: 20 января 2027, 12:00 UTC. Сдача / финал: 25 января 2027, 00:00 UTC",
+      "org": "www.fundexglobal.vc",
+      "owner": "ZeroHub",
+      "prize": null,
+      "prizeNote": "Состав призов уточняется. В Showcase предусмотрены отзывы жюри и сертификаты.",
+      "reference": "2027-01-20",
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Beyond the Prompt 2027",
+      "type": "Хакатон",
+      "url": "https://www.fundexglobal.vc/hackathon"
+    },
+    {
+      "access": "ok",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": "2027-01-02",
+      "desc": "Выберите трек и решите задачу партнёра с 3 по 7 января. В продуктовом треке нужен кликабельный прототип.",
+      "dirs": [
+        "Продукт",
+        "Разработка",
+        "Данные",
+        "Бизнес"
+      ],
+      "eligibility": "Любая страна. Нужен опыт в одном из направлений.",
+      "final": "",
+      "format": "online",
+      "id": "e1bdce695b95ecb77",
+      "listed": true,
+      "note": "Сдача 7 января до 18:00. Онлайн-подведение итогов 12 января.",
+      "org": "SmartSNG",
+      "owner": "SmartSNG",
+      "prize": [
+        4000,
+        "USD"
+      ],
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": "2027-01-07",
+      "team": [
+        1,
+        5
+      ],
+      "time": "12:00",
+      "title": "SmartSNG Genesis Winter 2027",
+      "type": "Хакатон",
+      "url": "https://genesis.smartsng.dev/"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": null,
+      "desc": "Выбрать задачу партнёра и за выходные собрать ИИ-прототип, который можно продемонстрировать жюри.",
+      "dirs": [
+        "Данные"
+      ],
+      "eligibility": " Можно участвовать полностью онлайн. Для допуска нужна подтверждённая заявка. До четырёх человек, одна задача и один проект на команду. Ограничение для РФ. В опубликованных условиях отдельного запрета для граждан и резидентов России не указано. Сайт конкурса ↗ Форма организатора ↗",
+      "final": "",
+      "format": "online",
+      "id": "e2c8028842c82e61c",
+      "listed": true,
+      "note": "Заявка: Заявки на Luma открыты, участие после одобрения. Сдача / финал: 28 февраля 2027, 09:00 EST. Финал 6 марта",
+      "org": "www.hack-nation.ai",
+      "owner": "ZeroHub",
+      "prize": null,
+      "prizeNote": "Свыше $30 000 суммарно в деньгах и кредитах для API.",
+      "reference": "2027-02-28",
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Hack-Nation — 8th Global AI Hackathon",
+      "type": "Хакатон",
+      "url": "https://www.hack-nation.ai/"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": "2027-03-01",
+      "desc": "Разработать и развернуть приложение в сети Arbitrum. Продемонстрировать пользу для пользователей и работу смарт-контрактов.",
+      "dirs": [
+        "Разработка"
+      ],
+      "eligibility": " Заявка и проект через HackQuest. Для трёх лучших команд предусмотрено приглашение в Founder House в Сан-Паулу. Ограничение для РФ. Полный перечень допущенных стран не опубликован. Уточните у организатора право на участие и получение USDG. Сайт конкурса ↗",
+      "final": "",
+      "format": "online",
+      "id": "e309477199b0253b7",
+      "listed": true,
+      "note": "Заявка: 1 марта 2027, 02:59 UTC. Сдача / финал: 1 марта 2027, 02:59 UTC",
+      "org": "www.hackquest.io",
+      "owner": "ZeroHub",
+      "prize": null,
+      "prizeNote": "55 000 USDG в основных призах и 15 000 USDG перспективным проектам. Ещё до 30 000 USDG в грантах по результатам этапов.",
+      "reference": "2027-03-01",
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Arbitrum Open House São Paulo — Online Buildathon",
+      "type": "Хакатон",
+      "url": "https://www.hackquest.io/hackathons/Arbitrum-Open-House-Sao-Paulo-Online-Buildathon"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": "2027-01-21",
+      "desc": "Олимпиада студентов и выпускников. Онлайн-отбор в конце января — начале февраля. Заключительный этап в марте.",
+      "dirs": [
+        "Экономика",
+        "Данные",
+        "Бизнес"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "unknown",
+      "id": "e3a6ed03b493c9718",
+      "listed": true,
+      "note": "Расписание зависит от направления.",
+      "org": "НИУ ВШЭ",
+      "owner": "ВШЭ",
+      "prize": null,
+      "sourceOnly": false,
+      "stale": false,
+      "student": true,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": "13:00",
+      "title": "Высшая лига 2026/27",
+      "type": "Олимпиада",
+      "url": "https://olymp.hse.ru/ma/"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T02:03:00+03:00",
+      "checked": "2026-12-24T02:04:59+03:00",
+      "city": "",
+      "deadline": null,
+      "desc": "Заочный отбор и очная защита бизнес-кейсов в Москве. Организаторы оплачивают проживание иногородних.",
+      "dirs": [
+        "Бизнес"
+      ],
+      "eligibility": "Студенты вузов России и СНГ.",
+      "final": "Москва",
+      "format": "hybrid",
+      "id": "e3d03a12567f874b5",
+      "listed": true,
+      "note": "Чемпионат пройдёт 22–25 марта 2027 года. Места на очном этапе ограничены.",
+      "org": "РУДН",
+      "owner": "РУДН · F5",
+      "prize": null,
+      "prizeNote": "Денежный приз без указанной суммы, баллы и скидки на обучение.",
+      "reference": "2027-03-22",
+      "sourceOnly": false,
+      "stale": false,
+      "student": true,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "F5. Обновление",
+      "type": "Кейс-чемпионат",
+      "url": "https://www.rudn.ru/media/events/a3790cd5-1a46-4400-9c32-8349972adf08"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": null,
+      "desc": "С помощью ИИ-инструментов собрать с нуля работающее приложение. Показать, как пользователь решает выбранную задачу.",
+      "dirs": [
+        "Данные"
+      ],
+      "eligibility": " Бесплатно, 1–4 участника. Организаторы отбирают заявки вручную и отдают приоритет командам с идеей. Разработка в выданном репозитории, готовый продукт приносить нельзя. Ограничение для РФ. В опубликованных условиях отдельного запрета для граждан и резидентов России не указано. Сайт конкурса ↗",
+      "final": "",
+      "format": "online",
+      "id": "e3e812025e7848621",
+      "listed": true,
+      "note": "Заявка: Приём по заявкам. Точная дата закрытия не указана. Сдача / финал: Идея до 22 февраля 2027, приложение до 24 февраля. Оба срока в 23:59 IST (UTC+5:30)",
+      "org": "endangered.dev",
+      "owner": "ZeroHub",
+      "prize": null,
+      "prizeNote": "Главный приз $5 000 и столько же в кредитах ИИ-сервисов. Всего наградят семь команд.",
+      "reference": "2027-02-22",
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        1,
+        4
+      ],
+      "time": null,
+      "title": "AI Vibecoding Hackathon 2027 — EDF",
+      "type": "Хакатон",
+      "url": "https://endangered.dev/hackathon-AI-vibecoding-2027-Online"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T02:03:00+03:00",
+      "checked": "2026-12-24T02:04:59+03:00",
+      "city": "",
+      "deadline": "2027-01-27",
+      "desc": "Команды решают технологические, управленческие и предпринимательские кейсы и защищают решения перед жюри.",
+      "dirs": [
+        "Бизнес",
+        "Продукт"
+      ],
+      "eligibility": "Для поступающих в магистратуру. Регистрация всей командой, нужен ноутбук.",
+      "final": "Москва",
+      "finalDate": "2027-02-13",
+      "format": "offline",
+      "id": "e553175de53b6e11b",
+      "listed": true,
+      "note": "При заполнении мест заявки попадают в лист ожидания. 13 февраля — очная защита в Москве.",
+      "org": "НИУ ВШЭ",
+      "owner": "ВШЭ · Inno Case Hack",
+      "prize": null,
+      "sourceOnly": false,
+      "stale": false,
+      "student": true,
+      "submit": null,
+      "team": [
+        2,
+        4
+      ],
+      "time": null,
+      "title": "Inno Case Hack 2027",
+      "type": "Кейс-чемпионат",
+      "url": "https://inno.hse.ru/innocasehack/"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": "2027-01-12",
+      "desc": "Создать подсеть Bittensor, инструмент для разработчиков или полезное приложение поверх существующих подсетей.",
+      "dirs": [
+        "Разработка"
+      ],
+      "eligibility": " 18+, по 1–5 человек. Нужны открытый репозиторий с инструкцией, рабочий прототип и видео или демонстрация. Для собственной подсети нужна также тестовая сеть. Ограничение для РФ. Запрет по гражданству РФ отдельно не указан. Для выплаты нужны проверка личности и проверка санкционных ограничений. Сайт конкурса ↗",
+      "final": "",
+      "format": "online",
+      "id": "e56ab248521951c21",
+      "listed": true,
+      "note": "Заявка: 12 января 2027, 23:59 UTC+8. Сдача / финал: 12 января 2027, 23:59 UTC+8",
+      "org": "www.hackquest.io",
+      "owner": "ZeroHub",
+      "prize": [
+        17000,
+        "USDC"
+      ],
+      "prizeNote": "17 000 USDC на три трека. Лучшие команды трека подсетей могут попасть в инкубатор.",
+      "reference": "2027-01-12",
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        1,
+        5
+      ],
+      "time": null,
+      "title": "Bittensor Global Hackathon 2026",
+      "type": "Хакатон",
+      "url": "https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": null,
+      "desc": "Ускорить выполнение программы на интерпретируемом языке. Результат измеряют на тестах организаторов, включая закрытый финальный набор.",
+      "dirs": [
+        "Разработка"
+      ],
+      "eligibility": " 1–4 человека. Подключите приложение конкурса к одному репозиторию GitHub. Нельзя переносить вычисления в нативный код или использовать JIT. Ограничение для РФ. Запрета для всех граждан РФ не указано. Возможность получения денег зависит от страны и доступных способов выплаты. Сайт конкурса ↗",
+      "final": "",
+      "format": "online",
+      "id": "e6186a7a676474691",
+      "listed": true,
+      "note": "Заявка: Набор открыт. Отдельный срок регистрации не указан.. Сдача / финал: Квалификация 30 января 2027, 15:00 UTC. Финал 1 февраля, 15:00 UTC",
+      "org": "speeddemon.dev",
+      "owner": "ZeroHub",
+      "prize": [
+        2000,
+        "USD"
+      ],
+      "prizeNote": "$2 000 денежными призами. Размер дополнительных пакетов подписок зависит от числа участников.",
+      "reference": "2027-01-30",
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        1,
+        4
+      ],
+      "time": null,
+      "title": "Speed Demon II",
+      "type": "Хакатон",
+      "url": "https://speeddemon.dev/2027/"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T02:04:01+03:00",
+      "checked": "2026-12-24T02:05:00+03:00",
+      "city": "",
+      "deadline": "2027-01-11",
+      "desc": "Онлайн-конкурс для поступления в магистратуру. Отборочный интенсив и индивидуальное испытание.",
+      "dirs": [
+        "Другое"
+      ],
+      "eligibility": "Студенты бакалавриата и магистратуры, выпускники.",
+      "final": "",
+      "format": "online",
+      "id": "e65db2a4030a58691",
+      "listed": true,
+      "note": "Финал 1–5 февраля с прокторингом.",
+      "org": "Университет ИТМО",
+      "owner": "ИТМО · Мегаконкурс",
+      "prize": null,
+      "sourceOnly": false,
+      "stale": false,
+      "student": true,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Мегаконкурс ИТМО",
+      "type": "Соревнование",
+      "url": "https://mega.itmo.ru/"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "Москва",
+      "deadline": "2027-04-13",
+      "desc": "Универсиада экономического факультета для студентов и выпускников бакалавриата и специалитета. Период мероприятия с 28 декабря.",
+      "dirs": [
+        "Финтех",
+        "Экономика"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "unknown",
+      "id": "e6c8dfef6c6928660",
+      "listed": true,
+      "note": "На портале указано 19:00. Проверьте сроки отдельных туров и часовой пояс.",
+      "org": "МГУ",
+      "owner": "МГУ",
+      "prize": null,
+      "sourceOnly": false,
+      "stale": false,
+      "student": true,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Ломоносов · Финансовая аналитика",
+      "type": "Олимпиада",
+      "url": "https://universiade.msu.ru/rus/event/10884/"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": null,
+      "desc": "Оценить инвестиционный потенциал проекта и предложить решение для привлечения капитала.",
+      "dirs": [
+        "Бизнес",
+        "Финтех"
+      ],
+      "eligibility": "",
+      "final": "Москва",
+      "format": "unknown",
+      "id": "e71697d140a5ed765",
+      "listed": true,
+      "note": "Сроки и состав команды уточняйте в региональном регламенте.",
+      "org": "FinFor",
+      "owner": "FinFor",
+      "prize": null,
+      "reference": "2027-06-30",
+      "sourceOnly": false,
+      "stale": false,
+      "student": true,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "FinFor 2026/27",
+      "type": "Кейс-чемпионат",
+      "url": "https://finfor.ru/"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T02:03:01+03:00",
+      "checked": "2026-12-24T02:05:00+03:00",
+      "city": "",
+      "deadline": null,
+      "desc": "",
+      "dirs": [
+        "Бизнес"
+      ],
+      "eligibility": "Только 3–5 курсы Алтайского филиала РАНХиГС.",
+      "final": "Барнаул",
+      "finalDate": "2027-02-04",
+      "format": "hybrid",
+      "id": "e75c3ac44fd92a83a",
+      "listed": true,
+      "note": "Индивидуальное решение нужно отправить до 18 января 2027. Очный этап 3–4 февраля.",
+      "org": "Алтайский филиал РАНХиГС",
+      "owner": "РАНХиГС · Лига решений",
+      "prize": null,
+      "reference": "2027-01-18",
+      "restriction": "Только Алтайский филиал РАНХиГС",
+      "sourceOnly": false,
+      "stale": false,
+      "student": true,
+      "submit": "2027-01-18",
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Лига решений РАНХиГС",
+      "type": "Кейс-чемпионат",
+      "url": "https://www.alt.ranepa.ru/pressroom/news/ctudencheskiy_keys_chempionat_liga_resheniy_ranhigs_12536.html"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T02:03:00+03:00",
+      "checked": "2026-12-24T02:04:59+03:00",
+      "city": "",
+      "deadline": null,
+      "desc": "Работа с тренажёром и аналитический кейс. В апреле лучшие команды вузов защищают проект освоения месторождения.",
+      "dirs": [
+        "Бизнес",
+        "Энергетика"
+      ],
+      "eligibility": "Бакалавриат, 1–4 курс. До 10 участников, минимум один первокурсник и два второкурсника, максимум три четверокурсника.",
+      "final": "Тюмень",
+      "format": "hybrid",
+      "id": "e7f90a8cdb9f13633",
+      "listed": true,
+      "note": "Старт сбора заявок указан на декабрь–январь. Уточните отбор в своём вузе.",
+      "org": "Тюменский индустриальный университет",
+      "owner": "ТИУ · Газовый бизнес",
+      "prize": null,
+      "reference": "2027-01-31",
+      "sourceOnly": false,
+      "stale": false,
+      "student": true,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Газовый бизнес",
+      "type": "Кейс-чемпионат",
+      "url": "https://www.tyuiu.ru/obrazovanie/instituty/vyssaia-inzenernaia-skola-eg/keis-cempionat-gazovyi-biznes"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": "2026-12-30",
+      "desc": "Cоревнование от Сбера и Phystech.Genesis по спортивному программированию. Участникам предстоит задавать математическими формулами траекторию снежков, обходить препятствия и соревноваться с друзьями в меткости. Победителей ждут ценные призы от Сбера.",
+      "dirs": [
+        "Разработка"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "unknown",
+      "id": "eb1f1ff57aa09c544",
+      "listed": true,
+      "note": "",
+      "org": "Сбер и Phystech.Genesis",
+      "owner": "Codenrock",
+      "prize": null,
+      "sourceOnly": true,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Снежный Гик-батл",
+      "type": "Соревнование",
+      "url": "https://codenrock.com/contests/snezhnyy-gik-batl"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T01:36:27+03:00",
+      "city": "",
+      "deadline": null,
+      "desc": "За 90 дней создать работающий AI-продукт, от агента или модели до робототехники или инфраструктуры.",
+      "dirs": [
+        "Продукт",
+        "Данные"
+      ],
+      "eligibility": " На странице Devpost указан допуск только совершеннолетних студентов, а описание приглашает также основателей и специалистов. Организатору нужно уточнить это противоречие. Команды до 5 человек. Ограничение для РФ. В правилах заявлен всемирный набор, при этом Devpost включает резидентов России в исключения. Отдельный запрет по гражданству не указан. На странице есть расхождение между полем «Student",
+      "final": "",
+      "format": "online",
+      "id": "ec0c72b7f5fb97cff",
+      "listed": false,
+      "note": "Заявка: Набор открыт. Отдельный срок регистрации не указан.. Сдача / финал: 31 марта 2027, 17:00 EDT",
+      "org": "machineage.devpost.com",
+      "owner": "ZeroHub",
+      "prize": [
+        10000,
+        "USD"
+      ],
+      "prizeNote": "$10 000 денежных призов для трёх победителей. Дополнительные награды ещё обсуждаются.",
+      "reference": "2027-03-31",
+      "sourceOnly": false,
+      "stale": false,
+      "student": true,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "MACHINE AGE — 90-day AI Challenge",
+      "type": "Хакатон",
+      "url": "https://machineage.devpost.com/"
+    },
+    {
+      "access": "domestic",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "Екатеринбург",
+      "deadline": "2027-02-04",
+      "desc": "13–21 февраля 2027 · Онлайн, Офлайн (Екатеринбург)",
+      "dirs": [
+        "Маркетинг"
+      ],
+      "eligibility": "студенты вузов и колледжей, молодые специалисты в маркетинге, PR, дизайне, экономике, IT, event и журналистике, школьники 9–11 классов",
+      "final": "",
+      "format": "hybrid",
+      "id": "edc5592b1b0eead41",
+      "listed": true,
+      "note": "",
+      "org": "FORUM",
+      "owner": "HackList",
+      "prize": [
+        200000,
+        "RUB"
+      ],
+      "sourceOnly": true,
+      "stale": false,
+      "student": true,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Хакатон «Молодежка. Ледовый маркетинг»",
+      "type": "Хакатон",
+      "url": "https://hacklist.ru/itevents/molodezhka-ledovyy-marketing/"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T01:36:27+03:00",
+      "checked": "2026-12-24T02:04:56+03:00",
+      "city": "",
+      "deadline": "2027-02-01",
+      "desc": "Создать работающее пространственное приложение для PICO на Android/Kotlin или Unity и показать его в эмуляторе.",
+      "dirs": [
+        "Данные"
+      ],
+      "eligibility": " 18+. Для одиночного участия допущены только резиденты перечисленных стран Европы, США, Канады и Турции. Жители других стран могут присоединиться к команде с допущенным представителем, но не получают призы. Нужны APK, код и видео. Ограничение для РФ. РФ отсутствует в списке стран для самостоятельного участия. Правила допускают участие в команде с представителем из разрешённой страны при соблюдении",
+      "final": "",
+      "format": "online",
+      "id": "edc8d19f0f83559a3",
+      "listed": true,
+      "note": "Заявка: 1 февраля 2027, 12:00 PST. Сдача / финал: 1 февраля 2027, 12:00 PST",
+      "org": "pico-space-program.devpost.com",
+      "owner": "ZeroHub",
+      "prize": null,
+      "prizeNote": "Общий фонд $51 000. За победу в основных треках дают по $10 000.",
+      "reference": "2027-02-01",
+      "sourceOnly": false,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "PICO Space Program — Build with AI",
+      "type": "Хакатон",
+      "url": "https://pico-space-program.devpost.com/"
+    }
+  ],
+  "sources": [
+    {
+      "checked": "2026-12-24T02:04:56+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "",
+      "name": "Changellenge",
+      "review": [],
+      "url": "https://changellenge.com/championships/"
+    },
+    {
+      "checked": "2026-12-24T02:04:56+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "",
+      "name": "Codenrock",
+      "review": [],
+      "url": "https://codenrock.com/"
+    },
+    {
+      "checked": "2026-12-24T02:04:56+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "",
+      "name": "FinFor",
+      "review": [],
+      "url": "https://finfor.ru/"
+    },
+    {
+      "checked": "2026-12-24T02:04:56+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "",
+      "name": "HackList",
+      "review": [],
+      "url": "https://hacklist.ru/"
+    },
+    {
+      "checked": "2026-12-24T02:04:56+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "",
+      "name": "SmartSNG",
+      "review": [],
+      "url": "https://genesis.smartsng.dev/"
+    },
+    {
+      "checked": "2026-12-24T02:04:58+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "VK",
+      "review": [],
+      "url": "https://vk.company/ru/press/releases/"
+    },
+    {
+      "checked": "2026-12-24T02:04:56+03:00",
+      "count": 8,
+      "error": "",
+      "mode": "",
+      "name": "ZeroHub",
+      "review": [],
+      "url": "https://web.zerohub.ru/hackathons/"
+    },
+    {
+      "checked": "2026-12-24T02:04:57+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "Академия ИИ",
+      "review": [],
+      "url": "https://ai-academy.ru/events/"
+    },
+    {
+      "checked": "2026-12-24T02:05:00+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "Страница сезона",
+      "name": "Академия ИИ · В ленте событий",
+      "review": [],
+      "url": "https://ai-academy.ru/events/timeline/"
+    },
+    {
+      "checked": "2026-12-24T02:04:56+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "",
+      "name": "ВШЭ",
+      "review": [],
+      "url": "https://olymp.hse.ru/ma/"
+    },
+    {
+      "checked": "2026-12-24T02:04:59+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "Страница сезона",
+      "name": "ВШЭ · Inno Case Hack",
+      "review": [],
+      "url": "https://inno.hse.ru/innocasehack/"
+    },
+    {
+      "checked": "2026-12-24T02:04:57+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "ВШЭ · все мероприятия",
+      "review": [],
+      "url": "https://www.hse.ru/announcements/"
+    },
+    {
+      "checked": "2026-12-24T02:04:57+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "ВШЭ · инноватика",
+      "review": [],
+      "url": "https://inno.hse.ru/announcements/"
+    },
+    {
+      "checked": "2026-12-24T02:05:00+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "Страница сезона",
+      "name": "ИТМО · Мегаконкурс",
+      "review": [],
+      "url": "https://mega.itmo.ru/"
+    },
+    {
+      "checked": "2026-12-24T02:04:56+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "",
+      "name": "МГУ",
+      "review": [],
+      "url": "https://universiade.msu.ru/rus/event/10884/"
+    },
+    {
+      "checked": "2026-12-24T02:04:56+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "МИСИС",
+      "review": [],
+      "url": "https://misis.ru/events/"
+    },
+    {
+      "checked": "2026-12-24T02:04:57+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "МИФИ",
+      "review": [],
+      "url": "https://mephi.ru/press/announcements"
+    },
+    {
+      "checked": "2026-12-24T02:04:58+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "РАНХиГС · Алтай",
+      "review": [],
+      "url": "https://www.alt.ranepa.ru/pressroom/anonses/"
+    },
+    {
+      "checked": "2026-12-24T02:05:00+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "Страница сезона",
+      "name": "РАНХиГС · Лига решений",
+      "review": [],
+      "url": "https://www.alt.ranepa.ru/pressroom/news/ctudencheskiy_keys_chempionat_liga_resheniy_ranhigs_12536.html"
+    },
+    {
+      "checked": "2026-12-24T02:04:57+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "РУДН",
+      "review": [],
+      "url": "https://www.rudn.ru/media/events"
+    },
+    {
+      "checked": "2026-12-24T02:04:59+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "Страница сезона",
+      "name": "РУДН · F5",
+      "review": [],
+      "url": "https://www.rudn.ru/media/events/a3790cd5-1a46-4400-9c32-8349972adf08"
+    },
+    {
+      "checked": "2026-12-24T02:04:59+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "Сбер · фонд «Вклад в будущее»",
+      "review": [],
+      "url": "https://vbudushee.ru/about/news/"
+    },
+    {
+      "checked": "2026-12-24T02:04:58+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "Сколково",
+      "review": [],
+      "url": "https://www.skolkovo.ru/events/"
+    },
+    {
+      "checked": "2026-12-24T02:04:59+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "Страница сезона",
+      "name": "ТИУ · Газовый бизнес",
+      "review": [],
+      "url": "https://www.tyuiu.ru/obrazovanie/instituty/vyssaia-inzenernaia-skola-eg/keis-cempionat-gazovyi-biznes"
+    },
+    {
+      "checked": "2026-12-24T02:04:58+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Лента",
+      "name": "Яндекс",
+      "review": [],
+      "url": "https://yandex.ru/company/news/"
+    }
+  ]
+}
