@@ -1589,8 +1589,8 @@ addEventListener('resize', () => { const want = S.device==='phone' && innerWidth
 
 if(!local)setInterval(async()=>{
  if(S.open||S.sheet||document.hidden||document.activeElement?.matches('input,textarea,select'))return;
- try{const updates=await (await fetch('/api/catalog',{cache:'no-store'})).json();
- if(updates.sources.some(x=>!latest||x.checked>latest)||new Date().toISOString().slice(0,10)!==new Date(NOW).toISOString().slice(0,10))location.reload()}catch{}
+ try{const updates=await (await fetch(cloud?'./version.json':'/api/catalog',{cache:'no-store'})).json();
+ if((cloud?updates.latest>latest:updates.sources.some(x=>!latest||x.checked>latest))||new Date().toISOString().slice(0,10)!==new Date(NOW).toISOString().slice(0,10))location.reload()}catch{}
 },300000);
 render();
 const h = new URLSearchParams(location.hash.slice(1));

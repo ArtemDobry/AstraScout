@@ -43,3 +43,4 @@ if __name__ == '__main__':
     template = (ROOT / 'app/index.html').read_text()
     encoded = json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
     (out / 'index.html').write_text(template.replace('__DATA__', encoded))
+    (out / 'version.json').write_text(json.dumps({'latest':max(s['checked'] for s in data['sources'])}))
