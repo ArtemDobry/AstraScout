@@ -586,6 +586,35 @@ dialog.add .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .proto{display:none!important}.screen>.app{min-height:100dvh}.weight{display:block;margin:18px 0}.weight input{display:block;width:100%;accent-color:var(--plum)}.weight output{float:right;color:var(--plum)}.match{font-size:13px;color:var(--plum);font-weight:550;line-height:1.45}.entry,.card,.panel{overflow-wrap:anywhere}.setsec .fgroup{margin-bottom:16px}
 .geo{margin:0 0 16px}.geo button{min-height:38px}.geo button[aria-pressed=true]{background:var(--pink);color:var(--on-pink)}
 @container app (max-width:700px){.geo{display:flex;width:100%;margin-bottom:10px}.geo button{flex:1 0 auto;font-size:13px;padding:6px}}
+.geo button span{margin-left:7px;opacity:.8;font-variant-numeric:tabular-nums}
+.forecast-intro{margin:8px 0 20px}
+.forecast-intro h2{margin:0 0 4px;font-size:23px;letter-spacing:-.03em}
+.forecast-intro p,.season p{margin:0;color:var(--muted)}
+.season{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.season:has(.fav[aria-pressed=true]){border-color:var(--pink-line)}
+.season-head,.season-label,.season-source div{display:flex;gap:10px;align-items:center}
+.season-head{justify-content:space-between}
+.season-label{font-size:13px;font-weight:600}
+.season-label i.cover{display:block;width:38px;height:38px;padding:0;border-radius:11px;--cv:var(--pink-soft);--cvi:var(--pink-line);background-size:10px 10px}
+.season-label i.p-case{background-size:auto}
+.season h3{margin:2px 0 0;font-size:22px;letter-spacing:-.025em;line-height:1.16}
+.season-period{border-left:3px solid var(--pink-line);padding:1px 11px}
+.season-period small,.season-period strong{display:block}
+.season-period small{color:var(--muted)}
+.season-period strong{font-size:17px;color:var(--plum)}
+.season-source{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.season-source div{gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-top:8px}
+.season-source a{padding:5px 0}
+.season .fav{font-size:23px}
+@container app (max-width:700px){
+ .segm.geo{display:grid;grid-template-columns:0.83fr 1fr 1.4fr;border-radius:20px;gap:0}
+ .segm.geo button{min-width:0;font-size:clamp(10px,3.2cqw,14px);padding:5px 0;border-radius:17px}
+ .geo button span{display:block;margin:1px 0 0;font-size:13px}
+ .forecast-intro{margin:10px 0 15px}
+ .forecast-intro p,.season p{font-size:14px}
+ .season{padding:14px 16px;gap:11px}
+ .season h3{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -668,7 +697,34 @@ function international(e){
 function geoTabs(){
  const pool=EVENTS.filter(e=>e.listed);
  const abroad=pool.filter(international).length;
- return `<nav class="segm geo" aria-label="География"><button data-geo="ru" aria-pressed="${S.geo==='ru'}">Россия · ${pool.length-abroad}</button><button data-geo="world" aria-pressed="${S.geo==='world'}">Международные · ${abroad}</button></nav>`;
+ const count=DATA.expected.filter(s=>!s.active).length;
+ return '<nav class="segm geo" aria-label="Подборки">'+[
+   ['ru','Россия',pool.length-abroad],['expected','Ожидаемые',count],['world','Международные',abroad]
+ ].map(([id,label,n])=>`<button data-geo="${id}" aria-pressed="${S.geo===id}">${label}<span>${n}</span></button>`).join('')+'</nav>';
+}
+function expectedView(){
+ const pending=DATA.expected.filter(s=>!s.active);
+ const opened=DATA.expected.filter(s=>s.active && S.follow[s.id] && EVENTS.some(e=>e.id===s.active&&e.reg.state==='open'));
+ const sorted=pending.sort((a,b)=>Number(!!S.follow[b.id])-Number(!!S.follow[a.id]));
+ const intro=`<div class="forecast-intro"><h2>Ожидаемые сезоны</h2><p>Регистрация пока не найдена. Периоды подачи заявок примерные, условия могут измениться.</p></div>`;
+ const live=opened.map(s=>`<button class="btn" data-open="${s.active}">Идёт регистрация · ${esc(s.title)} ↗</button>`).join('');
+ const cards=sorted.map(s=>{
+   const pin=!!S.follow[s.id];
+   return `<article class="season" data-series="${s.id}">
+    <div class="season-head">
+      <div class="season-label"><i class="cover ${PAT[s.kind]}" aria-hidden="true"></i><span>${s.kind==='hack'?'Хакатон':'Кейс-чемпионат'}</span></div>
+      <button class="fav" data-pin="${s.id}" aria-pressed="${pin}" aria-label="${pin?'Открепить':'Закрепить'} ${esc(s.title)}" title="Закрепить вверху">${pin?'★':'☆'}</button>
+    </div>
+    <div><div class="meta">${esc(s.org)}</div><h3>${esc(s.title)}</h3></div>
+    <div class="season-period"><small>Прогноз приёма заявок</small><strong>${esc(s.window)} ${s.year}</strong></div>
+    <p>${esc(s.fact)}</p>
+    <div class="season-source"><span class="meta">${esc(s.detail)}</span>
+      <div><a class="link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${s.status?'Анонс':'Прошлый сезон'} ↗</a>
+      <a class="link" href="${esc(s.history)}" target="_blank" rel="noopener noreferrer">${s.id==='case-in'?'Условия лиги':'Подробнее'} ↗</a></div>
+    </div>
+   </article>`
+ }).join('');
+ return intro+live+(cards?'<div class="grid">'+cards+'</div>':'<p>Сейчас нет ожидаемых сезонов.</p>');
 }
 function points(e){
  const w=S.weights,amount=e.prize.rub;
@@ -1239,6 +1295,7 @@ const PAT = {hack:'p-hack', case:'p-case', olymp:'p-olymp', all:'p-all'};
 function markHtml(e){ return e.mark ? `<span class="mark" aria-hidden="true">${e.mark}</span>` : `<span class="mark none" aria-hidden="true">${esc(e.org[0])}</span>`; }
 function signals(e, showPersonal=true){
   const b = [];
+  if (DATA.expected.some(s=>s.active===e.id && S.follow[s.id])) b.push('<span class="bd new">Вы ждали этот сезон</span>');
   if (e.ai) b.push('<span class="bd mute">Разобрано Qwen</span>');
   if (e.publisherOnly) b.push('<span class="bd mute">Организатор уточняется</span>');
   if (e.restriction) b.push(`<span class="bd warn">${esc(e.restriction)}</span>`);
@@ -1298,6 +1355,7 @@ function card(e){
 function nearest(list){ const o = list.filter(e=>e.reg.state==='open').sort((a,b)=>Date.parse(a.reg.until)-Date.parse(b.reg.until))[0]; return o ? 'ближайший дедлайн '+fdate(o.reg.until,false,true) : list.length?'срок уточняется':'нет событий'; }
 function app(){
   const A = document.getElementById('app');
+  const forecast = S.view==='catalog' && S.geo==='expected';
   const sec = SECTIONS.find(s=>s.k===S.section);
   const pool = baseList().filter(e => S.section==='all' || sectionOf(e)===S.section);
   const hot = pool.filter(e => e.reg.state==='open' && rel(e).days<=3).sort((a,b)=>Date.parse(a.reg.until)-Date.parse(b.reg.until));
@@ -1319,13 +1377,13 @@ function app(){
   <main class="wrap">
   ${(S.view==="catalog"||S.view==="fav") ? `
     <div class="hello">
-      <div><h1><span class="d-only">${S.view==='fav' ? 'Избранное' : sec.h1}</span><span class="m-only">${S.view==='fav'?'Избранное':S.section==='all'?'Каталог':sec.name}</span></h1>
-<p>${S.view==='fav'?'Сохранённые события':S.geo==='world'?'Международные соревнования. Проверьте ограничения по стране и условия получения призов.':sec.sub}</p></div>
+      <div><h1><span class="d-only">${S.view==='fav' ? 'Избранное' : forecast?'Крупные соревнования':sec.h1}</span><span class="m-only">${S.view==='fav'?'Избранное':S.section==='all'?'Каталог':sec.name}</span></h1>
+<p>${S.view==='fav'?'Сохранённые события':forecast?'Ежегодные серии федерального масштаба. Закрепи интересные звёздочкой, чтобы видеть их первыми.':S.geo==='world'?'Международные соревнования. Проверьте ограничения по стране и условия получения призов.':sec.sub}</p></div>
 <div class="fresh"><span>${local?"Снимок":"Проверено"} ${checked(latest)} МСК</span><button data-sources>Источники · ${SOURCES.filter(s=>!s.error).length}/${SOURCES.length}</button></div>
 
     </div>
     ${S.view==='catalog'?geoTabs():''}
-    <nav class="sections"  aria-label="Тип соревнований">
+    ${forecast?expectedView():`<nav class="sections"  aria-label="Тип соревнований">
       ${SECTIONS.map(s=>{ const l = secList(s.k); return `<button data-section="${s.k}" ${S.section===s.k?'aria-current="page"':''}><span class="sic ${PAT[s.k]}" aria-hidden="true"></span><span><b><span class="d-only">${s.name}</span><span class="m-only">${s.short}</span><em class="m-only">${l.length}</em></b><small>${l.length} ${plural(l.length,'событие','события','событий')} · ${nearest(l)}</small></span></button>`; }).join('')}
     </nav>
     ${S.data==='error'?`<div class="banner" role="alert"><div><b>Сегодняшнее обновление не прошло.</b> Показываем данные с последней удачной проверки 9 марта, 06:40 МСК. Ручные правки сохранены.</div><button class="btn sm" data-toast="Демо: повторная проверка источников">Повторить</button></div>`:''}
@@ -1335,7 +1393,7 @@ function app(){
       ${tile('mine','Обсуждаем и участвуем', mine.length+' '+plural(mine.length,'событие','события','событий'), mine.map(e=>e.title+' — '+stepName(S.personal[e.id]).toLowerCase()).join(', ')||'Пока нет', mine.length, 'наши')}
     </div>`:''}
     ${S.data==='empty' ? '' : filtersHtml(nFilters)}
-    <div id="results">${results(list)}</div>
+    <div id="results">${results(list)}</div>`}
   ` : VIEWS[S.view]()}
   </main>
   <nav class="tabbar" aria-label="Разделы">
@@ -1520,6 +1578,11 @@ document.addEventListener('click', ev => {
   if ('sheetclose' in d) return closeSheet();
   if ('sheet' in d) return openSheet();
   if (d.open) return openEvent(d.open);
+  if(d.pin){
+    S.follow={...S.follow,[d.pin]:!S.follow[d.pin]};
+    toast(S.follow[d.pin]?'Закреплено в ожидаемых':'Сезон откреплён');
+    return render();
+  }
   if(d.geo&&d.geo!==S.geo){
    Object.assign(S,{geo:d.geo,section:'all',quick:null,dirs:[],q:'',formats:[],prizes:[],team:null,openOnly:false});
    return render();

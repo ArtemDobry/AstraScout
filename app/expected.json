@@ -1,0 +1,39 @@
+[
+  {
+    "id":"case-in","year":2027,"until":"2027-05-31","kind":"case","org":"CASE-IN","title":"CASE-IN · Студенческая лига",
+    "match":"case\\s*in.{0,50}студенческ|студенческ.{0,40}case\\s*in","exclude":"осенни|школьн",
+    "window":"Зима — весна","fact":"Организаторы планируют отборы в 90+ вузах России и СНГ. Финал основного сезона пройдёт в Москве, Омске и Петербурге.",
+    "detail":"Планы на 2027 год","status":"Сезон анонсирован",
+    "url":"https://case-in.ru/ru/news/3840/","history":"https://case-in.ru/ru/league/"
+  },
+  {
+    "id":"cup-it","year":2027,"until":"2027-04-30","kind":"case","org":"Changellenge","title":"Cup IT","match":"cup it\\b",
+    "window":"Февраль — март","fact":"Кейсы по продукту и аналитике. В 2026 году участвовали команды более чем из 170 городов России. Финал прошёл онлайн.",
+    "detail":"Заявки в 2026 году до 4 марта","url":"https://changellenge.com/championships/changellenge-cup-it-2026/","history":"https://changellenge.com/our-cases/changellenge-cup-it-2026/"
+  },
+  {
+    "id":"cup-russia","year":2027,"until":"2027-05-31","kind":"case","org":"Changellenge","title":"Cup Russia","match":"cup russia\\b",
+    "window":"Февраль — март","fact":"Более 5 000 регистраций в 2026 году. Кейсы от ВТБ, Альфа-Банка и X5. Финал прошёл очно в Москве.",
+    "detail":"Заявки в 2026 году до 22 марта","url":"https://changellenge.com/championships/changellenge-cup-russia-2026/","history":"https://changellenge.com/our-cases/changellenge-cup-russia-2026/"
+  },
+  {
+    "id":"true-tech","year":2027,"until":"2027-05-31","kind":"hack","org":"МТС","title":"True Tech Hack","match":"true ?tech ?hack\\b",
+    "window":"Март — апрель","fact":"В 2026 году команды разрабатывали ИИ-решения для МТС. Общий фонд обоих треков составил 3 млн ₽, из них 1,5 млн ₽ во внешнем треке.",
+    "detail":"Заявки в 2026 году до 9 апреля","status":"МТС упомянула сезон 2027","url":"https://truetechhack.ru/","history":"https://tech.mts.ru/events/details?id=72858417"
+  },
+  {
+    "id":"lct","year":2027,"until":"2027-11-30","kind":"hack","org":"Правительство Москвы","title":"Лидеры цифровой трансформации","match":"лидеры цифровой трансформации|(?:^| )лцт(?: |$)",
+    "window":"Лето — сентябрь","fact":"Городские задачи от Москвы и технологических партнёров. В 2026 году конкурс прошёл в восьмой раз с призовым фондом 40 млн ₽.",
+    "detail":"Заявки в 2026 году до 14 сентября","url":"https://strategy.spbstu.ru/news/konkurs_lidery_cifrovoy_transformacii_ot_mera_moskvy/","history":"https://generation-startup.ru/calendar/134840/"
+  },
+  {
+    "id":"alfa","year":2027,"until":"2027-12-31","kind":"hack","org":"Альфа-Банк","title":"Альфа-Будущее Хакатон","match":"альфа (?:будущее|хак)|alfa hack","exclude":"кейс чемпионат",
+    "window":"Сентябрь — октябрь","fact":"Студенческий хакатон по разработке, продукту и машинному обучению. В 2026 году финал прошёл в Москве, призовой фонд составил 3 млн ₽.",
+    "detail":"Осенний сезон 2026 года","url":"https://t.me/alfafuture/2951","history":"https://t.me/changellenge/9074"
+  },
+  {
+    "id":"cup-moscow","year":2027,"until":"2027-12-31","kind":"case","org":"Changellenge","title":"Cup Moscow","match":"cup moscow\\b","exclude":"колледж|спо(?: |$)",
+    "window":"Сентябрь — октябрь","fact":"Бизнес-кейсы для студентов и выпускников со всей России. В 2025 году чемпионат охватил 160+ городов и 350+ вузов. В 2026 году финал прошёл в Москве.",
+    "detail":"Заявки в 2026 году до 26 октября","url":"https://changellenge.com/championships/changellenge-cup-moscow-2026/","history":"https://changellenge.com/our-cases/changellenge-cup-moscow/"
+  }
+]
