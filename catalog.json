@@ -3,7 +3,7 @@
     {
       "access": "domestic",
       "added": "2026-12-24T02:03:01+03:00",
-      "checked": "2026-12-24T04:02:28+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "city": "",
       "deadline": null,
       "desc": "Разработать ИИ-агента для поиска событий по публикациям в соцсетях.",
@@ -41,7 +41,7 @@
     {
       "access": "check",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": "2027-01-05",
       "desc": "Сделать приложение с ИИ-агентом, который планирует и выполняет полезную задачу под контролем пользователя. Стек и модель свободные.",
@@ -75,7 +75,7 @@
     {
       "access": "check",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": "2027-01-20",
       "desc": "За 48 часов построить рабочий прототип с ИИ или автоматизацией и продемонстрировать, как он решает реальную задачу.",
@@ -107,9 +107,85 @@
       "url": "https://www.fundexglobal.vc/hackathon"
     },
     {
+      "access": "check",
+      "added": "2026-12-24T04:11:25+03:00",
+      "checked": "2026-12-24T04:11:25+03:00",
+      "city": "",
+      "country": "world",
+      "deadline": "2027-01-12",
+      "desc": "",
+      "dirs": [
+        "Другое"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "online",
+      "id": "e13b22376d6739398",
+      "listed": true,
+      "note": "Условия участия и время закрытия регистрации уточняйте в анонсе.",
+      "org": "Russian Hackers · Хакатоны",
+      "owner": "ТГ · Russian Hackers · Хакатоны",
+      "prize": [
+        25000,
+        "USD"
+      ],
+      "publisherOnly": true,
+      "restriction": "",
+      "sourceOnly": true,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+      "type": "Хакатон",
+      "url": "https://t.me/RussianHackers_Channel/1948"
+    },
+    {
+      "access": "check",
+      "added": "2026-12-24T04:11:25+03:00",
+      "checked": "2026-12-24T04:11:25+03:00",
+      "city": "",
+      "country": "world",
+      "deadline": "2026-12-31",
+      "desc": "",
+      "dirs": [
+        "Другое"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "online",
+      "id": "e17d834fd1bfab285",
+      "listed": true,
+      "note": "Условия участия и время закрытия регистрации уточняйте в анонсе.",
+      "org": "Russian Hackers · Хакатоны",
+      "owner": "ТГ · Russian Hackers · Хакатоны",
+      "prize": [
+        5000,
+        "USD"
+      ],
+      "publisherOnly": true,
+      "restriction": "",
+      "sourceOnly": true,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "HackTheFashion Global'26",
+      "type": "Хакатон",
+      "url": "https://t.me/RussianHackers_Channel/1950"
+    },
+    {
       "access": "ok",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": "2027-01-02",
       "desc": "Выберите трек и решите задачу партнёра с 3 по 7 января. В продуктовом треке нужен кликабельный прототип.",
@@ -146,8 +222,46 @@
     },
     {
       "access": "check",
+      "added": "2026-12-24T04:11:25+03:00",
+      "checked": "2026-12-24T04:11:25+03:00",
+      "city": "",
+      "country": "world",
+      "deadline": "2027-01-11",
+      "desc": "",
+      "dirs": [
+        "Другое"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "online",
+      "id": "e27d1635a5de328be",
+      "listed": true,
+      "note": "Условия участия и время закрытия регистрации уточняйте в анонсе.",
+      "org": "Russian Hackers · Хакатоны",
+      "owner": "ТГ · Russian Hackers · Хакатоны",
+      "prize": [
+        10000,
+        "USD"
+      ],
+      "publisherOnly": true,
+      "restriction": "",
+      "sourceOnly": true,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Open Agentic Web Challenge",
+      "type": "Хакатон",
+      "url": "https://t.me/RussianHackers_Channel/1947"
+    },
+    {
+      "access": "check",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": null,
       "desc": "Выбрать задачу партнёра и за выходные собрать ИИ-прототип, который можно продемонстрировать жюри.",
@@ -181,7 +295,7 @@
     {
       "access": "check",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": "2027-03-01",
       "desc": "Разработать и развернуть приложение в сети Arbitrum. Продемонстрировать пользу для пользователей и работу смарт-контрактов.",
@@ -215,7 +329,7 @@
     {
       "access": "domestic",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:06+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": "2027-01-21",
       "desc": "Олимпиада студентов и выпускников. Онлайн-отбор в конце января — начале февраля. Заключительный этап в марте.",
@@ -249,7 +363,7 @@
     {
       "access": "domestic",
       "added": "2026-12-24T02:03:00+03:00",
-      "checked": "2026-12-24T04:02:23+03:00",
+      "checked": "2026-12-24T04:11:32+03:00",
       "city": "",
       "deadline": null,
       "desc": "Заочный отбор и очная защита бизнес-кейсов в Москве. Организаторы оплачивают проживание иногородних.",
@@ -283,7 +397,7 @@
     {
       "access": "check",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": null,
       "desc": "С помощью ИИ-инструментов собрать с нуля работающее приложение. Показать, как пользователь решает выбранную задачу.",
@@ -317,7 +431,7 @@
     {
       "access": "domestic",
       "added": "2026-12-24T02:03:00+03:00",
-      "checked": "2026-12-24T04:02:22+03:00",
+      "checked": "2026-12-24T04:11:32+03:00",
       "city": "",
       "deadline": "2027-01-27",
       "desc": "Команды решают технологические, управленческие и предпринимательские кейсы и защищают решения перед жюри.",
@@ -351,7 +465,7 @@
     {
       "access": "check",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": "2027-01-12",
       "desc": "Создать подсеть Bittensor, инструмент для разработчиков или полезное приложение поверх существующих подсетей.",
@@ -387,8 +501,47 @@
     },
     {
       "access": "check",
+      "added": "2026-12-24T04:11:25+03:00",
+      "checked": "2026-12-24T04:11:25+03:00",
+      "city": "",
+      "country": "world",
+      "deadline": null,
+      "desc": "",
+      "dirs": [
+        "Данные"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "online",
+      "id": "e57cc4bdc83df6381",
+      "listed": true,
+      "note": "Указана дата сдачи проекта. Срок регистрации и допуск проверьте у организатора.",
+      "org": "Russian Hackers · Хакатоны",
+      "owner": "ТГ · Russian Hackers · Хакатоны",
+      "prize": [
+        15000,
+        "USD"
+      ],
+      "publisherOnly": true,
+      "reference": "2026-12-31",
+      "restriction": "",
+      "sourceOnly": true,
+      "stale": false,
+      "student": false,
+      "submit": "2026-12-31",
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Zyrelyx Global AI Hackathon",
+      "type": "Хакатон",
+      "url": "https://t.me/RussianHackers_Channel/1946"
+    },
+    {
+      "access": "check",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": null,
       "desc": "Ускорить выполнение программы на интерпретируемом языке. Результат измеряют на тестах организаторов, включая закрытый финальный набор.",
@@ -425,7 +578,7 @@
     {
       "access": "domestic",
       "added": "2026-12-24T02:04:01+03:00",
-      "checked": "2026-12-24T04:02:29+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "city": "",
       "deadline": "2027-01-11",
       "desc": "Онлайн-конкурс для поступления в магистратуру. Отборочный интенсив и индивидуальное испытание.",
@@ -457,7 +610,7 @@
     {
       "access": "domestic",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:06+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "Москва",
       "deadline": "2027-04-13",
       "desc": "Универсиада экономического факультета для студентов и выпускников бакалавриата и специалитета. Период мероприятия с 28 декабря.",
@@ -490,7 +643,7 @@
     {
       "access": "domestic",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:06+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": null,
       "desc": "Оценить инвестиционный потенциал проекта и предложить решение для привлечения капитала.",
@@ -524,7 +677,7 @@
     {
       "access": "domestic",
       "added": "2026-12-24T02:03:01+03:00",
-      "checked": "2026-12-24T04:02:26+03:00",
+      "checked": "2026-12-24T04:11:32+03:00",
       "city": "",
       "deadline": null,
       "desc": "",
@@ -558,8 +711,42 @@
     },
     {
       "access": "domestic",
+      "added": "2026-12-24T04:11:25+03:00",
+      "checked": "2026-12-24T04:11:25+03:00",
+      "city": "",
+      "deadline": "2027-02-04",
+      "desc": "",
+      "dirs": [
+        "Маркетинг"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "unknown",
+      "id": "e7873a4127f7d6dbe",
+      "listed": false,
+      "note": "Условия участия и время закрытия регистрации уточняйте в анонсе.",
+      "org": "Hackathon List",
+      "owner": "ТГ · Hackathon List",
+      "prize": null,
+      "publisherOnly": true,
+      "restriction": "",
+      "sourceOnly": true,
+      "stale": false,
+      "student": false,
+      "submit": null,
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Молодежка. Ледовый маркетинг",
+      "type": "Хакатон",
+      "url": "https://t.me/hackathons/966"
+    },
+    {
+      "access": "domestic",
       "added": "2026-12-24T02:03:00+03:00",
-      "checked": "2026-12-24T04:02:24+03:00",
+      "checked": "2026-12-24T04:11:32+03:00",
       "city": "",
       "deadline": null,
       "desc": "Работа с тренажёром и аналитический кейс. В апреле лучшие команды вузов защищают проект освоения месторождения.",
@@ -591,9 +778,48 @@
       "url": "https://www.tyuiu.ru/obrazovanie/instituty/vyssaia-inzenernaia-skola-eg/keis-cempionat-gazovyi-biznes"
     },
     {
+      "access": "check",
+      "added": "2026-12-24T04:11:25+03:00",
+      "checked": "2026-12-24T04:11:25+03:00",
+      "city": "",
+      "country": "world",
+      "deadline": null,
+      "desc": "",
+      "dirs": [
+        "Другое"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "online",
+      "id": "eae03bf061903328a",
+      "listed": true,
+      "note": "Указана дата сдачи проекта. Срок регистрации и допуск проверьте у организатора.",
+      "org": "Russian Hackers · Хакатоны",
+      "owner": "ТГ · Russian Hackers · Хакатоны",
+      "prize": [
+        40000,
+        "USD"
+      ],
+      "publisherOnly": true,
+      "reference": "2027-01-20",
+      "restriction": "",
+      "sourceOnly": true,
+      "stale": false,
+      "student": false,
+      "submit": "2027-01-20",
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "AWS Partnerships re:Imagined - Agents and Automations Hackathon",
+      "type": "Хакатон",
+      "url": "https://t.me/RussianHackers_Channel/1952"
+    },
+    {
       "access": "domestic",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": "2026-12-30",
       "desc": "Cоревнование от Сбера и Phystech.Genesis по спортивному программированию. Участникам предстоит задавать математическими формулами траекторию снежков, обходить препятствия и соревноваться с друзьями в меткости. Победителей ждут ценные призы от Сбера.",
@@ -661,9 +887,48 @@
       "url": "https://machineage.devpost.com/"
     },
     {
+      "access": "check",
+      "added": "2026-12-24T04:11:25+03:00",
+      "checked": "2026-12-24T04:11:25+03:00",
+      "city": "",
+      "country": "world",
+      "deadline": null,
+      "desc": "",
+      "dirs": [
+        "Другое"
+      ],
+      "eligibility": "",
+      "final": "",
+      "format": "online",
+      "id": "eda695ffb502b624b",
+      "listed": true,
+      "note": "Указана дата сдачи проекта. Срок регистрации и допуск проверьте у организатора.",
+      "org": "Russian Hackers · Хакатоны",
+      "owner": "ТГ · Russian Hackers · Хакатоны",
+      "prize": [
+        9420,
+        "USD"
+      ],
+      "publisherOnly": true,
+      "reference": "2027-01-17",
+      "restriction": "",
+      "sourceOnly": true,
+      "stale": false,
+      "student": false,
+      "submit": "2027-01-17",
+      "team": [
+        0,
+        0
+      ],
+      "time": null,
+      "title": "Syntax Hacks 2026",
+      "type": "Хакатон",
+      "url": "https://t.me/RussianHackers_Channel/1951"
+    },
+    {
       "access": "domestic",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "Екатеринбург",
       "deadline": "2027-02-04",
       "desc": "13–21 февраля 2027 · Онлайн, Офлайн (Екатеринбург)",
@@ -698,7 +963,7 @@
     {
       "access": "check",
       "added": "2026-12-24T01:36:27+03:00",
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "city": "",
       "deadline": "2027-02-01",
       "desc": "Создать работающее пространственное приложение для PICO на Android/Kotlin или Unity и показать его в эмуляторе.",
@@ -732,7 +997,7 @@
   ],
   "sources": [
     {
-      "checked": "2026-12-24T04:02:07+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "count": 0,
       "error": "",
       "mode": "",
@@ -741,7 +1006,7 @@
       "url": "https://changellenge.com/championships/"
     },
     {
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "count": 1,
       "error": "",
       "mode": "",
@@ -750,7 +1015,7 @@
       "url": "https://codenrock.com/"
     },
     {
-      "checked": "2026-12-24T04:02:06+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "count": 1,
       "error": "",
       "mode": "",
@@ -759,7 +1024,7 @@
       "url": "https://finfor.ru/"
     },
     {
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "count": 1,
       "error": "",
       "mode": "",
@@ -768,7 +1033,7 @@
       "url": "https://hacklist.ru/"
     },
     {
-      "checked": "2026-12-24T04:02:15+03:00",
+      "checked": "2026-12-24T04:11:19+03:00",
       "count": 0,
       "error": "",
       "mode": "Telegram",
@@ -777,7 +1042,7 @@
       "url": "https://t.me/s/ozon_tech"
     },
     {
-      "checked": "2026-12-24T04:02:31+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "count": 0,
       "error": "",
       "mode": "Мониторинг сезона",
@@ -786,7 +1051,7 @@
       "url": "https://ozon-robozon.ru/"
     },
     {
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "count": 1,
       "error": "",
       "mode": "",
@@ -795,7 +1060,7 @@
       "url": "https://genesis.smartsng.dev/"
     },
     {
-      "checked": "2026-12-24T04:02:13+03:00",
+      "checked": "2026-12-24T04:11:18+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -804,7 +1069,7 @@
       "url": "https://vk.company/ru/press/releases/"
     },
     {
-      "checked": "2026-12-24T04:02:05+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "count": 8,
       "error": "",
       "mode": "",
@@ -813,7 +1078,7 @@
       "url": "https://web.zerohub.ru/hackathons/"
     },
     {
-      "checked": "2026-12-24T04:02:15+03:00",
+      "checked": "2026-12-24T04:11:19+03:00",
       "count": 0,
       "error": "",
       "mode": "Telegram",
@@ -822,7 +1087,7 @@
       "url": "https://t.me/s/avitotech"
     },
     {
-      "checked": "2026-12-24T04:02:30+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "count": 0,
       "error": "",
       "mode": "Мониторинг сезона",
@@ -831,7 +1096,7 @@
       "url": "https://avito-start.action.group/"
     },
     {
-      "checked": "2026-12-24T04:02:07+03:00",
+      "checked": "2026-12-24T04:11:16+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -840,7 +1105,7 @@
       "url": "https://ai-academy.ru/events/"
     },
     {
-      "checked": "2026-12-24T04:02:28+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "count": 1,
       "error": "",
       "mode": "Страница сезона",
@@ -849,7 +1114,7 @@
       "url": "https://ai-academy.ru/events/timeline/"
     },
     {
-      "checked": "2026-12-24T04:02:15+03:00",
+      "checked": "2026-12-24T04:11:19+03:00",
       "count": 0,
       "error": "",
       "mode": "Telegram",
@@ -858,7 +1123,7 @@
       "url": "https://t.me/s/alfafuture"
     },
     {
-      "checked": "2026-12-24T04:02:06+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "count": 1,
       "error": "",
       "mode": "",
@@ -867,7 +1132,7 @@
       "url": "https://olymp.hse.ru/ma/"
     },
     {
-      "checked": "2026-12-24T04:02:22+03:00",
+      "checked": "2026-12-24T04:11:32+03:00",
       "count": 1,
       "error": "",
       "mode": "Страница сезона",
@@ -876,7 +1141,7 @@
       "url": "https://inno.hse.ru/innocasehack/"
     },
     {
-      "checked": "2026-12-24T04:02:07+03:00",
+      "checked": "2026-12-24T04:11:16+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -885,7 +1150,7 @@
       "url": "https://www.hse.ru/announcements/"
     },
     {
-      "checked": "2026-12-24T04:02:09+03:00",
+      "checked": "2026-12-24T04:11:16+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -894,7 +1159,7 @@
       "url": "https://inno.hse.ru/announcements/"
     },
     {
-      "checked": "2026-12-24T04:02:29+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "count": 1,
       "error": "",
       "mode": "Страница сезона",
@@ -903,7 +1168,7 @@
       "url": "https://mega.itmo.ru/"
     },
     {
-      "checked": "2026-12-24T04:02:32+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "count": 0,
       "error": "",
       "mode": "Мониторинг сезона",
@@ -912,7 +1177,7 @@
       "url": "https://aistudy.innopolis.university/aienergy"
     },
     {
-      "checked": "2026-12-24T04:02:31+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "count": 0,
       "error": "",
       "mode": "Мониторинг сезона",
@@ -921,7 +1186,7 @@
       "url": "https://globalhack.innopolis.university/"
     },
     {
-      "checked": "2026-12-24T04:02:16+03:00",
+      "checked": "2026-12-24T04:11:20+03:00",
       "count": 0,
       "error": "",
       "mode": "Telegram",
@@ -930,16 +1195,16 @@
       "url": "https://t.me/s/universityinnopolis"
     },
     {
-      "checked": "2026-12-24T04:02:16+03:00",
+      "checked": "2026-12-24T04:11:20+03:00",
       "count": 0,
-      "error": "Источник временно недоступен",
+      "error": "",
       "mode": "Лента",
       "name": "МГТУ · Калуга",
       "review": [],
       "url": "https://kf.bmstu.ru/events"
     },
     {
-      "checked": "2026-12-24T04:02:16+03:00",
+      "checked": "2026-12-24T04:11:20+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -948,7 +1213,7 @@
       "url": "https://bmstu.ru/events"
     },
     {
-      "checked": "2026-12-24T04:02:06+03:00",
+      "checked": "2026-12-24T04:11:15+03:00",
       "count": 1,
       "error": "",
       "mode": "",
@@ -957,7 +1222,7 @@
       "url": "https://universiade.msu.ru/rus/event/10884/"
     },
     {
-      "checked": "2026-12-24T04:02:07+03:00",
+      "checked": "2026-12-24T04:11:16+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -966,7 +1231,7 @@
       "url": "https://misis.ru/events/"
     },
     {
-      "checked": "2026-12-24T04:02:09+03:00",
+      "checked": "2026-12-24T04:11:17+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -975,7 +1240,7 @@
       "url": "https://mephi.ru/press/announcements"
     },
     {
-      "checked": "2026-12-24T04:02:15+03:00",
+      "checked": "2026-12-24T04:11:19+03:00",
       "count": 0,
       "error": "",
       "mode": "Telegram",
@@ -984,7 +1249,7 @@
       "url": "https://t.me/s/truetechcommunity"
     },
     {
-      "checked": "2026-12-24T04:02:29+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "count": 0,
       "error": "",
       "mode": "Мониторинг сезона",
@@ -993,7 +1258,7 @@
       "url": "https://truetechhack.ru/"
     },
     {
-      "checked": "2026-12-24T04:02:15+03:00",
+      "checked": "2026-12-24T04:11:19+03:00",
       "count": 0,
       "error": "",
       "mode": "Telegram",
@@ -1002,7 +1267,7 @@
       "url": "https://t.me/s/truetechstudents"
     },
     {
-      "checked": "2026-12-24T04:02:35+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "count": 0,
       "error": "",
       "mode": "Мониторинг сезона",
@@ -1011,7 +1276,7 @@
       "url": "https://events.nsu.ru/hackathon/"
     },
     {
-      "checked": "2026-12-24T04:02:11+03:00",
+      "checked": "2026-12-24T04:11:17+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -1020,7 +1285,7 @@
       "url": "https://www.alt.ranepa.ru/pressroom/anonses/"
     },
     {
-      "checked": "2026-12-24T04:02:26+03:00",
+      "checked": "2026-12-24T04:11:32+03:00",
       "count": 1,
       "error": "",
       "mode": "Страница сезона",
@@ -1029,7 +1294,7 @@
       "url": "https://www.alt.ranepa.ru/pressroom/news/ctudencheskiy_keys_chempionat_liga_resheniy_ranhigs_12536.html"
     },
     {
-      "checked": "2026-12-24T04:02:10+03:00",
+      "checked": "2026-12-24T04:11:17+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -1038,7 +1303,7 @@
       "url": "https://www.rudn.ru/media/events"
     },
     {
-      "checked": "2026-12-24T04:02:23+03:00",
+      "checked": "2026-12-24T04:11:32+03:00",
       "count": 1,
       "error": "",
       "mode": "Страница сезона",
@@ -1047,7 +1312,7 @@
       "url": "https://www.rudn.ru/media/events/a3790cd5-1a46-4400-9c32-8349972adf08"
     },
     {
-      "checked": "2026-12-24T04:02:17+03:00",
+      "checked": "2026-12-24T04:11:20+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -1056,7 +1321,7 @@
       "url": "https://www.rea.ru/events"
     },
     {
-      "checked": "2026-12-24T04:02:19+03:00",
+      "checked": "2026-12-24T04:11:21+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -1065,7 +1330,7 @@
       "url": "https://events.spbu.ru/"
     },
     {
-      "checked": "2026-12-24T04:02:21+03:00",
+      "checked": "2026-12-24T04:11:21+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -1074,7 +1339,7 @@
       "url": "https://immit.spbstu.ru/events/"
     },
     {
-      "checked": "2026-12-24T04:02:16+03:00",
+      "checked": "2026-12-24T04:11:20+03:00",
       "count": 0,
       "error": "",
       "mode": "Telegram",
@@ -1083,7 +1348,7 @@
       "url": "https://t.me/s/immitspbstu"
     },
     {
-      "checked": "2026-12-24T04:02:13+03:00",
+      "checked": "2026-12-24T04:11:18+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -1092,7 +1357,7 @@
       "url": "https://vbudushee.ru/about/news/"
     },
     {
-      "checked": "2026-12-24T04:02:10+03:00",
+      "checked": "2026-12-24T04:11:17+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -1101,7 +1366,7 @@
       "url": "https://www.skolkovo.ru/events/"
     },
     {
-      "checked": "2026-12-24T04:02:35+03:00",
+      "checked": "2026-12-24T04:11:33+03:00",
       "count": 0,
       "error": "",
       "mode": "Мониторинг сезона",
@@ -1110,7 +1375,7 @@
       "url": "https://events.skoltech.ru/ai-ml-modeli-sber"
     },
     {
-      "checked": "2026-12-24T04:02:14+03:00",
+      "checked": "2026-12-24T04:11:18+03:00",
       "count": 0,
       "error": "",
       "mode": "Telegram",
@@ -1119,7 +1384,696 @@
       "url": "https://t.me/s/tbank_education"
     },
     {
-      "checked": "2026-12-24T04:02:24+03:00",
+      "checked": "2026-12-24T04:11:27+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · CASE-IN 🏆⚡️",
+      "review": [],
+      "url": "https://t.me/s/case_in"
+    },
+    {
+      "checked": "2026-12-24T04:11:26+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · Changellenge",
+      "review": [],
+      "url": "https://t.me/s/changellenge"
+    },
+    {
+      "checked": "2026-12-24T04:11:26+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · FutureToday",
+      "review": [],
+      "url": "https://t.me/s/futru"
+    },
+    {
+      "checked": "2026-12-24T04:11:30+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · HSE Alumni Channel",
+      "review": [],
+      "url": "https://t.me/s/hsealumnichannel"
+    },
+    {
+      "checked": "2026-12-24T04:11:22+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · HSE Career",
+      "review": [],
+      "url": "https://t.me/s/hsecareer"
+    },
+    {
+      "checked": "2026-12-24T04:11:25+03:00",
+      "count": 1,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · Hackathon List",
+      "review": [],
+      "url": "https://t.me/s/hackathons"
+    },
+    {
+      "checked": "2026-12-24T04:11:25+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · IT мероприятия Москва",
+      "review": [],
+      "url": "https://t.me/s/iteventmoscow"
+    },
+    {
+      "checked": "2026-12-24T04:11:21+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Клубы",
+      "name": "ТГ · Open Case Club МГУ",
+      "review": [],
+      "url": "https://t.me/s/occ_msu"
+    },
+    {
+      "checked": "2026-12-24T04:11:26+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · PROD",
+      "review": [],
+      "url": "https://t.me/s/t_prod"
+    },
+    {
+      "checked": "2026-12-24T04:11:30+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Plekhanov Universe",
+      "review": [],
+      "url": "https://t.me/s/plekhanovuniverse"
+    },
+    {
+      "checked": "2026-12-24T04:11:25+03:00",
+      "count": 6,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · Russian Hackers · Хакатоны",
+      "review": [],
+      "url": "https://t.me/s/russianhackers_channel"
+    },
+    {
+      "checked": "2026-12-24T04:11:25+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · youth&career · конкурсы и стажировки",
+      "review": [],
+      "url": "https://t.me/s/youthandcareer"
+    },
+    {
+      "checked": "2026-12-24T04:11:32+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Абитуриент ИТМО",
+      "review": [],
+      "url": "https://t.me/s/abit_itmo"
+    },
+    {
+      "checked": "2026-12-24T04:11:31+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Абитуриент Университета Иннополис",
+      "review": [],
+      "url": "https://t.me/s/apply_innopolis"
+    },
+    {
+      "checked": "2026-12-24T04:11:29+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Абитуриенты бакалавриата ЦУ",
+      "review": [],
+      "url": "https://t.me/s/centraluniversity_bachelor"
+    },
+    {
+      "checked": "2026-12-24T04:11:26+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · Бесплатные IT-возможности для студентов",
+      "review": [],
+      "url": "https://t.me/s/competech"
+    },
+    {
+      "checked": "2026-12-24T04:11:22+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Клубы",
+      "name": "ТГ · Бизнес-клуб МГИМО",
+      "review": [],
+      "url": "https://t.me/s/bcmgimo"
+    },
+    {
+      "checked": "2026-12-24T04:11:22+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Клубы",
+      "name": "ТГ · Бизнес-клуб МГУ",
+      "review": [],
+      "url": "https://t.me/s/bcmsu"
+    },
+    {
+      "checked": "2026-12-24T04:11:32+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · ГГНТУ",
+      "review": [],
+      "url": "https://t.me/s/ggntu_official"
+    },
+    {
+      "checked": "2026-12-24T04:11:28+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · ГУАП · SUAI",
+      "review": [],
+      "url": "https://t.me/s/new_guap"
+    },
+    {
+      "checked": "2026-12-24T04:11:29+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · ДВФУ",
+      "review": [],
+      "url": "https://t.me/s/fefudvfu"
+    },
+    {
+      "checked": "2026-12-24T04:11:29+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · ДГТУ - Донской Технический",
+      "review": [],
+      "url": "https://t.me/s/dstu_live"
+    },
+    {
+      "checked": "2026-12-24T04:11:30+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · ИПМКН ТГУ",
+      "review": [],
+      "url": "https://t.me/s/kingsoftsu"
+    },
+    {
+      "checked": "2026-12-24T04:11:30+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · ИТИС КФУ",
+      "review": [],
+      "url": "https://t.me/s/kfu_itis"
+    },
+    {
+      "checked": "2026-12-24T04:11:29+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · КИУ имени В. Г. Тимирясова",
+      "review": [],
+      "url": "https://t.me/s/kiu_university"
+    },
+    {
+      "checked": "2026-12-24T04:11:26+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · Капитан Грантов",
+      "review": [],
+      "url": "https://t.me/s/cptgrantov"
+    },
+    {
+      "checked": "2026-12-24T04:11:23+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Карьера Финуниверситета",
+      "review": [],
+      "url": "https://t.me/s/fincareer"
+    },
+    {
+      "checked": "2026-12-24T04:11:22+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Клубы",
+      "name": "ТГ · Кейс Клуб ВШЭ",
+      "review": [],
+      "url": "https://t.me/s/cchse"
+    },
+    {
+      "checked": "2026-12-24T04:11:21+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Клубы",
+      "name": "ТГ · Кейс-клуб ВАВТ",
+      "review": [],
+      "url": "https://t.me/s/rfta_case_club"
+    },
+    {
+      "checked": "2026-12-24T04:11:21+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Клубы",
+      "name": "ТГ · Кейс-клуб ВШМ СПбГУ",
+      "review": [],
+      "url": "https://t.me/s/gsomspbucaseclub"
+    },
+    {
+      "checked": "2026-12-24T04:11:31+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Кипящий МИФИ",
+      "review": [],
+      "url": "https://t.me/s/boilingmephi"
+    },
+    {
+      "checked": "2026-12-24T04:11:28+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · МГИМО. Официально",
+      "review": [],
+      "url": "https://t.me/s/mgimo_university"
+    },
+    {
+      "checked": "2026-12-24T04:11:28+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · МГТУ им. Н.Э. Баумана",
+      "review": [],
+      "url": "https://t.me/s/bmstu1830"
+    },
+    {
+      "checked": "2026-12-24T04:11:30+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · МИЭП МГИМО",
+      "review": [],
+      "url": "https://t.me/s/miep_mgimo"
+    },
+    {
+      "checked": "2026-12-24T04:11:27+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · МФТИ — Физтех",
+      "review": [],
+      "url": "https://t.me/s/miptru"
+    },
+    {
+      "checked": "2026-12-24T04:11:27+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Мой МИСИС",
+      "review": [],
+      "url": "https://t.me/s/nust_misis"
+    },
+    {
+      "checked": "2026-12-24T04:11:27+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · НГУ·NSU",
+      "review": [],
+      "url": "https://t.me/s/nsuniversity"
+    },
+    {
+      "checked": "2026-12-24T04:11:28+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · НИУ МИЭТ",
+      "review": [],
+      "url": "https://t.me/s/universitetmiet"
+    },
+    {
+      "checked": "2026-12-24T04:11:27+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · НИЯУ МИФИ",
+      "review": [],
+      "url": "https://t.me/s/mephi_of"
+    },
+    {
+      "checked": "2026-12-24T04:11:28+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Поток",
+      "review": [],
+      "url": "https://t.me/s/miptstream"
+    },
+    {
+      "checked": "2026-12-24T04:11:28+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Путь предпринимателя · НИУ ВШЭ",
+      "review": [],
+      "url": "https://t.me/s/hseinc"
+    },
+    {
+      "checked": "2026-12-24T04:11:32+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · РАНХиГС. Новости",
+      "review": [],
+      "url": "https://t.me/s/mainranepa"
+    },
+    {
+      "checked": "2026-12-24T04:11:31+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · РТУ МИРЭА",
+      "review": [],
+      "url": "https://t.me/s/rtumirea_official"
+    },
+    {
+      "checked": "2026-12-24T04:11:29+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · СПбГЭУ",
+      "review": [],
+      "url": "https://t.me/s/uneconru"
+    },
+    {
+      "checked": "2026-12-24T04:11:26+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · Стадика — стажировки, стипендии, обучение",
+      "review": [],
+      "url": "https://t.me/s/studyqa"
+    },
+    {
+      "checked": "2026-12-24T04:11:31+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · УГИ УрФУ",
+      "review": [],
+      "url": "https://t.me/s/ugi_urfu"
+    },
+    {
+      "checked": "2026-12-24T04:11:31+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · УГНТУ · Уфимский государственный нефтяной технический университет",
+      "review": [],
+      "url": "https://t.me/s/usptu_official"
+    },
+    {
+      "checked": "2026-12-24T04:11:27+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · УрФУ",
+      "review": [],
+      "url": "https://t.me/s/urfu_ru"
+    },
+    {
+      "checked": "2026-12-24T04:11:27+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · ФКН ВШЭ",
+      "review": [],
+      "url": "https://t.me/s/fcs_hse"
+    },
+    {
+      "checked": "2026-12-24T04:11:30+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · ФТМИ ИТМО",
+      "review": [],
+      "url": "https://t.me/s/itmotech"
+    },
+    {
+      "checked": "2026-12-24T04:11:31+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Физтех-Союз.Новости",
+      "review": [],
+      "url": "https://t.me/s/phystechunion"
+    },
+    {
+      "checked": "2026-12-24T04:11:31+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Финансовый университет",
+      "review": [],
+      "url": "https://t.me/s/finuniverchan"
+    },
+    {
+      "checked": "2026-12-24T04:11:21+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Клубы",
+      "name": "ТГ · Хакатон-клуб Вышки",
+      "review": [],
+      "url": "https://t.me/s/hse_hack_club"
+    },
+    {
+      "checked": "2026-12-24T04:11:25+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · Хакатоны.рус",
+      "review": [],
+      "url": "https://t.me/s/hackathonsrus"
+    },
+    {
+      "checked": "2026-12-24T04:11:27+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · ЦПСИ · НИУ ВШЭ",
+      "review": [],
+      "url": "https://t.me/s/studsupport_hse"
+    },
+    {
+      "checked": "2026-12-24T04:11:22+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр Карьеры РТУ МИРЭА",
+      "review": [],
+      "url": "https://t.me/s/centercareer_rtu_mirea"
+    },
+    {
+      "checked": "2026-12-24T04:11:23+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьер ВШМ СПбГУ",
+      "review": [],
+      "url": "https://t.me/s/join_mcw"
+    },
+    {
+      "checked": "2026-12-24T04:11:24+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьер СПбГУ",
+      "review": [],
+      "url": "https://t.me/s/spbucareer"
+    },
+    {
+      "checked": "2026-12-24T04:11:25+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры · СПбГЭТУ «ЛЭТИ»",
+      "review": [],
+      "url": "https://t.me/s/crk_leti"
+    },
+    {
+      "checked": "2026-12-24T04:11:23+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры ИТМО",
+      "review": [],
+      "url": "https://t.me/s/careercentreitmo"
+    },
+    {
+      "checked": "2026-12-24T04:11:24+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры МГИМО",
+      "review": [
+        {
+          "title": "Эксперты Бюро поделятся с участниками уникальными правовыми знаниями и практическим опытом карьерного развития, познакомят их с особенностям",
+          "url": "https://t.me/mgimo_career/1965"
+        }
+      ],
+      "url": "https://t.me/s/mgimo_career"
+    },
+    {
+      "checked": "2026-12-24T04:11:24+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры МГТУ им. Н.Э. Баумана",
+      "review": [],
+      "url": "https://t.me/s/career_bmstu"
+    },
+    {
+      "checked": "2026-12-24T04:11:23+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры МГУ",
+      "review": [],
+      "url": "https://t.me/s/careermsu"
+    },
+    {
+      "checked": "2026-12-24T04:11:23+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры МФТИ",
+      "review": [],
+      "url": "https://t.me/s/miptjob"
+    },
+    {
+      "checked": "2026-12-24T04:11:25+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры НГТУ",
+      "review": [],
+      "url": "https://t.me/s/cc_nstu"
+    },
+    {
+      "checked": "2026-12-24T04:11:24+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры РГГУ",
+      "review": [],
+      "url": "https://t.me/s/job_rggu"
+    },
+    {
+      "checked": "2026-12-24T04:11:23+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры ТУСУР",
+      "review": [],
+      "url": "https://t.me/s/centercareer_tusur"
+    },
+    {
+      "checked": "2026-12-24T04:11:24+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр карьеры ФГУ МГУ имени М.В.Ломоносова",
+      "review": [],
+      "url": "https://t.me/s/fgu_careers"
+    },
+    {
+      "checked": "2026-12-24T04:11:25+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр развития карьеры МИЭТ",
+      "review": [],
+      "url": "https://t.me/s/careermiet"
+    },
+    {
+      "checked": "2026-12-24T04:11:23+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр развития карьеры НГУ",
+      "review": [],
+      "url": "https://t.me/s/career_nsu"
+    },
+    {
+      "checked": "2026-12-24T04:11:23+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Центры карьеры",
+      "name": "ТГ · Центр развития карьеры РЭУ",
+      "review": [],
+      "url": "https://t.me/s/reu_career"
+    },
+    {
+      "checked": "2026-12-24T04:11:29+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Центральный университет",
+      "review": [],
+      "url": "https://t.me/s/t_central_university"
+    },
+    {
+      "checked": "2026-12-24T04:11:29+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Цифровая кафедра ЛЭТИ",
+      "review": [],
+      "url": "https://t.me/s/digitaldep_etu"
+    },
+    {
+      "checked": "2026-12-24T04:11:26+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Студенческие подборки",
+      "name": "ТГ · Что мне делать",
+      "review": [],
+      "url": "https://t.me/s/stud_career"
+    },
+    {
+      "checked": "2026-12-24T04:11:32+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Экономический факультет МГУ им. М. В. Ломоносова",
+      "review": [],
+      "url": "https://t.me/s/econmsu"
+    },
+    {
+      "checked": "2026-12-24T04:11:30+03:00",
+      "count": 0,
+      "error": "",
+      "mode": "Вузы и студенческие сообщества",
+      "name": "ТГ · Экстра.ВШЭ",
+      "review": [],
+      "url": "https://t.me/s/extrahse"
+    },
+    {
+      "checked": "2026-12-24T04:11:32+03:00",
       "count": 1,
       "error": "",
       "mode": "Страница сезона",
@@ -1128,7 +2082,7 @@
       "url": "https://www.tyuiu.ru/obrazovanie/instituty/vyssaia-inzenernaia-skola-eg/keis-cempionat-gazovyi-biznes"
     },
     {
-      "checked": "2026-12-24T04:02:19+03:00",
+      "checked": "2026-12-24T04:11:21+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -1137,7 +2091,7 @@
       "url": "https://innopolis.university/news/"
     },
     {
-      "checked": "2026-12-24T04:02:18+03:00",
+      "checked": "2026-12-24T04:11:21+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",
@@ -1146,7 +2100,7 @@
       "url": "https://cu.ru/events"
     },
     {
-      "checked": "2026-12-24T04:02:13+03:00",
+      "checked": "2026-12-24T04:11:17+03:00",
       "count": 0,
       "error": "",
       "mode": "Лента",

@@ -1,7 +1,8 @@
 from feeds import *
 from direct import LISTS, SEASONS
 from partners import CHANNELS, WATCH, CAMPUS
-LISTS = {**LISTS, **CHANNELS, **CAMPUS}
+from community import COMMUNITY, GROUPS, merge_posts
+LISTS = {**LISTS, **CHANNELS, **CAMPUS, **COMMUNITY}
 FEEDS = {**FEEDS, **LISTS, **SEASONS, **WATCH}
 import sqlite3,json,threading,concurrent.futures as cf
 from pathlib import Path
@@ -58,13 +59,14 @@ def catalog():
     with closing(connect()) as db:
         sources=[dict(name=n,url=u,checked=t,count=c,error=err) for n,u,t,c,err in db.execute('select * from feed_log order by name')]
         for src in sources:
-            src['mode']='Telegram' if src['name'] in CHANNELS else 'Мониторинг сезона' if src['name'] in WATCH else 'Лента' if src['name'] in LISTS else 'Страница сезона' if src['name'] in SEASONS else ''
+            src['mode']=GROUPS[src['name']] if src['name'] in GROUPS else 'Telegram' if src['name'] in CHANNELS else 'Мониторинг сезона' if src['name'] in WATCH else 'Лента' if src['name'] in LISTS else 'Страница сезона' if src['name'] in SEASONS else ''
             src['review']=[dict(url=u,title=t) for u,t in db.execute('select url,title from feed_review where owner=?',(src['name'],))]
         failed={s['name'] for s in sources if s['error']}
         items=[]
         for name,facts,added,checked,listed in db.execute('select owner,facts,added,checked,listed from feed_cache order by key'):
             e=json.loads(facts)
             items.append(dict(e,owner=name,added=added,checked=checked,listed=bool(listed and valid(e)),stale=name in failed))
+        merge_posts(items)
         return dict(events=items,sources=sources)
 if __name__=='__main__':
     init();refresh()

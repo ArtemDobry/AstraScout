@@ -35,6 +35,29 @@ def announcement(org, link, title, body, published=None):
                  restriction='Проверьте возраст' if re.search('для школьник',body,re.I) else '',
                  note='Условия участия и время закрытия регистрации уточняйте в анонсе.')
 
+def post_event(org, link, title, body, published):
+    structured = '• Описание:' in body
+    if structured:
+        title = body.split('• Описание:')[0].strip()
+    quoted = re.search(r'(?:хакатон|кейс[\s‑–—-]*чемпионат)\s+«([^»]{5,100})»',body,re.I)
+    if quoted:
+        title = quoted[1]
+    result = announcement(org,link,title,body,published)
+    if 'id' not in result:
+        return result
+    if re.search(r'\bdevpost\b|\bdevfolio\b|global hackathon|international hackathon|международный онлайн',body,re.I):
+        result.update(country='world',access='check')
+    if structured:
+        if 'Локация: Онлайн' in body:
+            result['format']='online'
+        prize = re.search(r'Призы: \$([\d ]+)',body)
+        if prize:
+            result['prize']=(int(prize[1].replace(' ','')),'USD')
+        if re.search(r'(сабмит\w*|сдача (проектов|решений)) до ',body,re.I):
+            result.update(submit=result['deadline'],reference=result['deadline'],deadline=None,
+                          note='Указана дата сдачи проекта. Срок регистрации и допуск проверьте у организатора.')
+    return result
+
 def channel(org, handle):
     def parse(page, url):
         posts = page.select('.tgme_widget_message[data-post]')
@@ -50,14 +73,18 @@ def channel(org, handle):
                 continue
             message = post.select_one('.tgme_widget_message_text')
             body = txt(message)
+            body = re.sub(r'кейс\s*[‑–—-]\s*чемп','кейс-чемп',body,flags=re.I)
             if not (CASES.search(body) or HACK.search(body)) or not INVITE.search(body):
                 continue
             if re.search(r'защита проектов|итоги хакатона|приз[её]ры|прош[её]л хакатон',body,re.I):
                 continue
             title = next((s for s in message.stripped_strings if CASES.search(s) or HACK.search(s)),body)
-            if len(title)<14:
+            if len(title)<14 or len(title)>140:
                 title = body
-            yield announcement(org, 'https://t.me/'+key, title, body, published)
+            result = post_event(org, 'https://t.me/'+key, title, body, published)
+            if result.get('review') and (now()-published>timedelta(days=7) or not re.search(r'заявк|регистрируй|регистрация открыта|дедлайн',body,re.I)):
+                continue
+            yield result
         if not seen:
             raise ValueError('Не найдены датированные сообщения канала')
     return 'https://t.me/s/'+handle, parse

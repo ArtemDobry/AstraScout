@@ -360,7 +360,7 @@ dialog.add .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
 
 /* Источники */
-.slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sourceGroup{border-top:1px solid var(--line);padding:4px 0}.sourceGroup summary{font-weight:650;font-size:16px;cursor:pointer;padding:15px 4px}.sourceGroup[open] summary{color:var(--plum)}.sourceGroup .slist{padding-bottom:16px}.slist{overflow-wrap:anywhere;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .srow{border-radius:18px;padding:16px;outline:1px solid var(--line);outline-offset:-1px;background:var(--surface);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .srow.bad{background:var(--pink-soft);outline-color:var(--pink-line)}
 .sr-name{display:flex;justify-content:space-between;width:100%;gap:10px}
@@ -712,7 +712,20 @@ async function updateFeed(b){
 }
 function sourceScreen(){
  return viewHead('Источники',cloud?'Каталог обновляется ежедневно в GitHub Actions. При сбое сохраняем последние доступные данные.':local?'Снимок каталога. Для обновления запустите AstraScout на Mac.':'Проверяем раз в день, пока запущен локальный сервер. При сбое сохраняем последний успешный результат.',cloud?'<button class="btn" data-refresh>Перезагрузить</button>':local?'':'<button class="btn" data-refresh>Обновить</button>')+
- '<div class="slist">'+SOURCES.map(s=>`<section class="setsec"><h2><a class="link" target="_blank" rel="noopener" href="${esc(s.url)}">${esc(s.name)} ↗</a></h2><p>${s.mode?esc(s.mode)+' · ':''}${s.error?'Обновить не удалось · показываем сохранённые данные':'Получено событий: '+s.count}</p>${s.review?.length?'<p>Проверить срок заявки</p>'+s.review.map(r=>`<p><a class="link" target="_blank" rel="noopener" href="${esc(r.url)}">${esc(r.title)} ↗</a></p>`).join(''):''}<small>${checked(s.checked)} МСК</small></section>`).join('')+'</div>'
+ sourceList()
+}
+function sourceList(){
+ const groups=['Клубы','Центры карьеры','Студенческие подборки','Вузы и студенческие сообщества','Telegram','Лента','Мониторинг сезона','Страница сезона','Другие'];
+ const list=items=>'<div class="slist">'+items.map(s=>`<section class="setsec"><h2><a class="link" target="_blank" rel="noopener" href="${esc(s.url)}">${esc(s.name)} ↗</a></h2><p>${s.mode?esc(s.mode)+' · ':''}${s.error?'Обновить не удалось · показываем сохранённые данные':'Найдено с учётом повторов: '+s.count}</p>${s.review?.length?'<p>Проверить срок заявки</p>'+s.review.map(r=>`<p><a class="link" target="_blank" rel="noopener" href="${esc(r.url)}">${esc(r.title)} ↗</a></p>`).join(''):''}<small>${checked(s.checked)} МСК</small></section>`).join('')+'</div>';
+ const needsReview=SOURCES.filter(s=>s.review?.length);
+ return (needsReview.length?'<h2>Проверить срок заявки</h2>'+list(needsReview):'')+
+ groups.map(group=>{
+   const items=SOURCES.filter(s=>(s.mode||'Другие')===group);
+   if(!items.length)return '';
+   const failed=items.filter(s=>s.error).length;
+   const label=group==='Telegram'?'Другие Telegram-каналы':group;
+   return `<details class="sourceGroup"><summary>${label} · ${items.length}${failed?' · сбой у '+failed:''}</summary>${list(items)}</details>`
+ }).join('')
 }
 
 
