@@ -1,6 +1,8 @@
 from feeds import *
 from direct import LISTS, SEASONS
-FEEDS = {**FEEDS, **LISTS, **SEASONS}
+from partners import CHANNELS, WATCH, CAMPUS
+LISTS = {**LISTS, **CHANNELS, **CAMPUS}
+FEEDS = {**FEEDS, **LISTS, **SEASONS, **WATCH}
 import sqlite3,json,threading,concurrent.futures as cf
 from pathlib import Path
 from contextlib import closing
@@ -27,7 +29,7 @@ def refresh_one(name):
         rows=list(parser(fetch(url),url))
         review=[(name,e['url'],e['title']) for e in rows if e.get('review')]
         batch={e['id']:e for e in rows if 'id' in e and valid(e)}
-        if not rows and name not in LISTS and parser is not changellenge:raise ValueError('Нет актуальных записей')
+        if not rows and name not in LISTS and name not in WATCH and parser is not changellenge:raise ValueError('Нет актуальных записей')
     except Exception as exc:
         error=str(exc)[:160];batch={}
     with closing(connect()) as db,db:
@@ -56,7 +58,7 @@ def catalog():
     with closing(connect()) as db:
         sources=[dict(name=n,url=u,checked=t,count=c,error=err) for n,u,t,c,err in db.execute('select * from feed_log order by name')]
         for src in sources:
-            src['mode']='Лента' if src['name'] in LISTS else 'Страница сезона' if src['name'] in SEASONS else ''
+            src['mode']='Telegram' if src['name'] in CHANNELS else 'Мониторинг сезона' if src['name'] in WATCH else 'Лента' if src['name'] in LISTS else 'Страница сезона' if src['name'] in SEASONS else ''
             src['review']=[dict(url=u,title=t) for u,t in db.execute('select url,title from feed_review where owner=?',(src['name'],))]
         failed={s['name'] for s in sources if s['error']}
         items=[]

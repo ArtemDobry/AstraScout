@@ -28,6 +28,11 @@ def listing(org, path, domain=None):
             if not allowed or u.scheme != 'https' or host != u.netloc or not re.fullmatch(path, u.path):
                 continue
             link = 'https://' + host + u.path
+            if org in ('СПбПУ','СПбГУ'):
+                header = txt(a.find_parent(class_='events-list-item__header') if org == 'СПбПУ' else a.parent.parent)
+                dates = re.findall(DATE,header,re.I)
+                if dates and (ru(dates[-1]) or today) < today:
+                    skip.add(link)
             if org == 'НИТУ МИСИС':
                 card = a.find_parent('article')
                 stamp = card and card.select_one('canvas[data-end-datetime]')
