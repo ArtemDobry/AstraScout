@@ -4,11 +4,16 @@ import sys
 import tempfile
 from pathlib import Path
 import store
+import os
+import qwen
+from copy import deepcopy
 
 ROOT = store.BASE
 CACHE = ROOT / 'catalog.json'
 
 def update(previous):
+    key=os.environ.pop("QWEN_API_KEY","")
+    qwen.PENDING.clear()
     with tempfile.TemporaryDirectory() as tmp:
         store.DB = Path(tmp) / 'feeds.sqlite'
         store.init()
@@ -31,6 +36,15 @@ def update(previous):
                 source['error'] = 'Источник временно недоступен'
         if not any(e['listed'] for e in result['events']):
             raise RuntimeError('Empty catalog, keeping previous deployment')
+        if key:
+            try:
+                enhanced=deepcopy(result)
+                qwen.enrich(previous,enhanced,key)
+                result=enhanced
+            except Exception as exc:
+                print("Qwen unavailable:",type(exc).__name__)
+        if 'qwen' in previous and 'qwen' not in result:
+            result['qwen']=previous['qwen']
         return result
 
 if __name__ == '__main__':
@@ -41,6 +55,6 @@ if __name__ == '__main__':
     out = ROOT / 'public'
     out.mkdir(exist_ok=True)
     template = (ROOT / 'app/index.html').read_text()
-    encoded = json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
+    encoded = json.dumps({k:data[k] for k in ('events','sources')},ensure_ascii=False).replace('<',r'\u003c')
     (out / 'index.html').write_text(template.replace('__DATA__', encoded))
     (out / 'version.json').write_text(json.dumps({'latest':max(s['checked'] for s in data['sources'])}))

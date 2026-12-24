@@ -74,6 +74,9 @@ def channel(org, handle):
             message = post.select_one('.tgme_widget_message_text')
             body = txt(message)
             body = re.sub(r'кейс\s*[‑–—-]\s*чемп','кейс-чемп',body,flags=re.I)
+            if not CLOSED.search(body) and (not INVITE.search(body) or not cutoff(body,published) or len(LIMIT.findall(body))!=1):
+                from qwen import consider
+                consider('https://t.me/'+key,org,body,published)
             if not (CASES.search(body) or HACK.search(body)) or not INVITE.search(body):
                 continue
             if re.search(r'защита проектов|итоги хакатона|приз[её]ры|прош[её]л хакатон',body,re.I):

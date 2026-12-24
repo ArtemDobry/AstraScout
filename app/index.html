@@ -1239,6 +1239,7 @@ const PAT = {hack:'p-hack', case:'p-case', olymp:'p-olymp', all:'p-all'};
 function markHtml(e){ return e.mark ? `<span class="mark" aria-hidden="true">${e.mark}</span>` : `<span class="mark none" aria-hidden="true">${esc(e.org[0])}</span>`; }
 function signals(e, showPersonal=true){
   const b = [];
+  if (e.ai) b.push('<span class="bd mute">Разобрано Qwen</span>');
   if (e.publisherOnly) b.push('<span class="bd mute">Организатор уточняется</span>');
   if (e.restriction) b.push(`<span class="bd warn">${esc(e.restriction)}</span>`);
   if (e.isNew) b.push(`<span class="bd new">Новое</span>`);
