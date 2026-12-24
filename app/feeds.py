@@ -7,7 +7,18 @@ MSK=timezone(timedelta(hours=3))
 def now():return datetime.now(MSK)
 def txt(node):return ' '.join(node.get_text(' ',strip=True).split()) if node else ''
 def fetch(url):
-    data=subprocess.run(['curl','-fsSL','--proto','=https','--max-time','18','--max-filesize','6000000','--compressed',url],capture_output=True,check=True,timeout=22).stdout
+    request=['curl','-fsSL','--proto','=https','--max-time','18','--max-filesize','6000000','--compressed',url]
+    try:
+        data=subprocess.run(request,capture_output=True,check=True,timeout=22).stdout
+    except subprocess.CalledProcessError as error:
+        if error.returncode not in (7,28,52,56,92):
+            raise
+        # A second attempt over HTTP/1.1 also covers intermittent HTTP/2 errors.
+        retry=['curl','-fsSL','--http1.1','--proto','=https','--max-time','32','--max-filesize','6000000','--compressed',url]
+        try:
+            data=subprocess.run(retry,capture_output=True,check=True,timeout=36).stdout
+        except subprocess.CalledProcessError as failed:
+            raise RuntimeError(f'curl {failed.returncode} on {urlsplit(url).hostname}') from failed
     return BeautifulSoup(data.decode('utf8'),'html.parser')
 def num(s):return int(re.sub(r'\D','',s))
 def ru(s,year=None):
